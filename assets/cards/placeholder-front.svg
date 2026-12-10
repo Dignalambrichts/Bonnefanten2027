@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="670" height="1024" viewBox="0 0 670 1024">
+<rect width="670" height="1024" fill="#f1ebe0"/>
+<rect x="6" y="6" width="658" height="1012" fill="none" stroke="#1d2427" stroke-width="12"/>
+<rect x="30" y="30" width="610" height="964" fill="none" stroke="#1d2427" stroke-width="2"/>
+<line x1="30" y1="86" x2="640" y2="86" stroke="#1d2427" stroke-width="2"/>
+<line x1="30" y1="936" x2="640" y2="936" stroke="#1d2427" stroke-width="2"/>
+<circle cx="335" cy="500" r="200" fill="none" stroke="#e8552f" stroke-width="6" stroke-dasharray="4 14"/>
+<text x="335" y="540" font-family="Arial" font-size="120" font-weight="700" fill="#1d2427" text-anchor="middle" opacity=".25">?</text>
+<text x="335" y="980" font-family="Arial" font-size="26" font-weight="700" fill="#1d2427" text-anchor="middle" letter-spacing="6">PLACEHOLDER</text>
+</svg>

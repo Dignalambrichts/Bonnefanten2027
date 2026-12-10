@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bonnefanten · Fotobooth</title>
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+  /* Stage 1920x1080. Camera frame is 16:9 on the left (1180x664), costume rail on the right. */
+  .title { position: absolute; left: 48px; top: 100px; }
+  .title h1 { font-size: 92px; color: var(--bf-accent); line-height: .9; }
+  .title p { margin: 10px 0 0; font-size: 28px; color: var(--bf-ink-dim); }
+
+  .cam {
+    position: absolute; left: 48px; top: 262px; width: 1180px; height: 664px;
+    background: #0b0f10; overflow: hidden;
+    clip-path: polygon(var(--bf-cut) 0, 100% 0, 100% calc(100% - var(--bf-cut)), calc(100% - var(--bf-cut)) 100%, 0 100%, 0 var(--bf-cut));
+  }
+  .cam video, .cam img.result, .cam canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none; }
+  .cam video { transform: scaleX(-1); }            /* mirror, like a real photobooth */
+  .cam video.live, .cam img.result.shown { display: block; }
+  .cam .overlay { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: none; pointer-events: none; }
+  .cam .overlay.shown { display: block; }
+  .cam .empty { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 60px;
+                font-size: 34px; color: var(--bf-ink-dim); }
+  .count { position: absolute; inset: 0; display: none; place-items: center; font-family: var(--bf-font-display);
+           font-weight: var(--bf-display-weight); font-size: 380px; color: #fff; text-shadow: 0 0 60px rgba(0,0,0,.55); }
+  .count.shown { display: grid; }
+
+  .rail { position: absolute; left: 1270px; right: 48px; top: 262px; height: 664px; display: flex; flex-direction: column; gap: 18px; }
+  .rail h3 { font-family: var(--bf-font-strong); font-size: 24px; letter-spacing: .18em; text-transform: uppercase; color: var(--bf-ink-dim); text-transform: uppercase; font-weight: 700; }
+  .costumes { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .costume {
+    min-height: 150px; padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 6px;
+    background: var(--bf-surface); color: var(--bf-ink); border: 4px solid transparent;
+    font-family: var(--bf-font-strong); font-size: 24px;
+    clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+  }
+  .costume img { width: 100%; height: 96px; object-fit: contain; }
+  .costume[aria-pressed="true"] { background: var(--bf-accent); color: #1d2427; }
+  .notice { font-size: 24px; color: var(--bf-ink-dim); margin: 0; }
+
+  .btns { position: absolute; left: 48px; right: 48px; bottom: 36px; display: flex; gap: 20px; align-items: center; }
+  .btn {
+    min-height: 96px; padding: 0 56px; font-family: var(--bf-font-strong); font-size: 32px; letter-spacing: .08em; text-transform: uppercase;
+    background: var(--bf-accent); color: #1d2427;
+    clip-path: polygon(var(--bf-cut) 0, 100% 0, 100% calc(100% - var(--bf-cut)), calc(100% - var(--bf-cut)) 100%, 0 100%, 0 var(--bf-cut));
+  }
+  .btn.ghost { background: var(--bf-ink); }
+  .btn[hidden] { display: none; }
+
+  /* Cost reveal */
+  .cost { position: absolute; inset: 0; display: none; z-index: 40; background: var(--bf-web-red); color: #fff; }
+  .cost.is-open { display: grid; grid-template-columns: 760px 1fr; }
+  .cost .shot { position: relative; background: #000; }
+  .cost .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .cost .txt { padding: 150px 120px 60px 80px; display: flex; flex-direction: column; justify-content: center; gap: 26px; }
+  .cost h2 { font-size: 92px; }
+  .cost p { font-size: 40px; line-height: 1.3; margin: 0; max-width: 900px; }
+  .cost .btn { align-self: flex-start; background: #1d2427; color: #fff; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">BF</span><a class="backlink" href="../" data-i18n="common.back">Terug</a></div>
+    <div class="langswitch" role="group" aria-label="Taal / Language">
+      <button data-lang-btn="nl">NL</button>
+      <button data-lang-btn="en">EN</button>
+    </div>
+  </header>
+
+  <div class="title">
+    <h1 data-i18n="photo.title">Fotobooth</h1>
+    <p data-i18n="photo.lead"></p>
+  </div>
+
+  <div class="cam" id="cam">
+    <video id="video" playsinline autoplay muted></video>
+    <img class="result" id="result" alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+    <img class="overlay" id="overlay" alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+    <div class="empty" id="empty" data-i18n="photo.empty"></div>
+    <div class="count" id="count"></div>
+    <canvas id="canvas" width="1280" height="720" hidden></canvas>
+  </div>
+
+  <aside class="rail">
+    <h3 data-i18n="photo.costume"></h3>
+    <div class="costumes" id="costumes"></div>
+    <p class="notice" id="notice" hidden data-i18n="photo.nocam"></p>
+  </aside>
+
+  <div class="btns">
+    <button class="btn" id="start" data-i18n="photo.start"></button>
+    <button class="btn" id="capture" hidden data-i18n="photo.capture"></button>
+    <button class="btn" id="reveal-btn" hidden data-i18n="photo.reveal"></button>
+    <button class="btn ghost" id="again" hidden data-i18n="photo.again"></button>
+  </div>
+
+  <section class="cost" id="cost" aria-live="polite">
+    <div class="shot"><img id="cost-img" alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></div>
+    <div class="txt">
+      <h2 data-i18n="photo.cost.title"></h2>
+      <p id="cost-text"></p>
+      <button class="btn" id="cost-close" data-i18n="photo.again"></button>
+    </div>
+  </section>
+</div>
+
+<script src="../shared/stage.js"></script>
+<script src="../shared/i18n.js"></script>
+<script src="../shared/kiosk.js"></script>
+<script>
+  let costumes = [], chosen = null, stream = null, frozen = false;
+  const $ = (id) => document.getElementById(id);
+  const video = $("video"), result = $("result"), overlay = $("overlay"), count = $("count"), canvas = $("canvas");
+
+  function paintCostumes() {
+    if (!chosen && costumes.length) { chosen = costumes[0]; overlay.src = chosen.overlay; }
+    const wrap = $("costumes"); wrap.innerHTML = "";
+    costumes.forEach((c) => {
+      const b = document.createElement("button");
+      b.className = "costume"; b.setAttribute("aria-pressed", String(chosen === c));
+      b.innerHTML = `<img src="${c.overlay}" alt=""><span>${BF.i18n.t(c, "label")}</span>`;
+      b.addEventListener("click", () => { chosen = c; overlay.src = c.overlay; paintCostumes(); BF.kiosk.wake(); });
+      wrap.appendChild(b);
+    });
+  }
+
+  async function startCamera() {
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false });
+      video.srcObject = stream; video.classList.add("live");
+    } catch (e) {
+      $("notice").hidden = false;                       // keyboard fallback: Enter takes a photo
+    }
+    $("empty").style.display = "none";
+    overlay.classList.add("shown");
+    $("start").hidden = true; $("capture").hidden = false;
+  }
+
+  function capture() {
+    if (frozen) return;
+    let n = 3; count.textContent = n; count.classList.add("shown");
+    const t = setInterval(() => { n--; if (n > 0) { count.textContent = n; return; } clearInterval(t); count.classList.remove("shown"); shoot(); }, 900);
+  }
+
+  function shoot() {
+    const ctx = canvas.getContext("2d"), w = canvas.width, h = canvas.height;
+    ctx.fillStyle = "#141110"; ctx.fillRect(0, 0, w, h);
+    if (stream && video.videoWidth) {
+      const k = Math.max(w / video.videoWidth, h / video.videoHeight), dw = video.videoWidth * k, dh = video.videoHeight * k;
+      ctx.save(); ctx.translate(w, 0); ctx.scale(-1, 1); ctx.drawImage(video, (w - dw) / 2, (h - dh) / 2, dw, dh); ctx.restore();
+    }
+    result.src = canvas.toDataURL("image/jpeg", 0.92);       // memory only, never uploaded or stored
+    $("cost-img").src = result.src;
+    video.classList.remove("live"); result.classList.add("shown"); frozen = true;
+    $("capture").hidden = true; $("reveal-btn").hidden = false; $("again").hidden = false;
+    if (stream) { stream.getTracks().forEach((t) => t.stop()); stream = null; }
+  }
+
+  function showCost() {
+    $("cost-text").textContent = BF.i18n.t(chosen, "cost");
+    $("cost").classList.add("is-open"); BF.kiosk.wake();
+  }
+
+  function reset() {
+    $("cost").classList.remove("is-open"); result.classList.remove("shown"); frozen = false;
+    $("reveal-btn").hidden = true; $("again").hidden = true; $("capture").hidden = true; $("start").hidden = false;
+    $("empty").style.display = ""; overlay.classList.remove("shown"); video.classList.remove("live");
+    if (stream) { stream.getTracks().forEach((t) => t.stop()); stream = null; }
+  }
+
+  $("start").addEventListener("click", startCamera);
+  $("capture").addEventListener("click", capture);
+  $("reveal-btn").addEventListener("click", showCost);
+  $("again").addEventListener("click", reset);
+  $("cost-close").addEventListener("click", reset);
+  document.addEventListener("keydown", (e) => { if (e.key === "Enter" && !$("capture").hidden && !frozen) capture(); });
+
+  Promise.all([BF.i18n.init({ src: "../content/ui.json" }), fetch("../content/costumes.json").then((r) => r.json())]).then(([, data]) => {
+    costumes = data.costumes; paintCostumes(); BF.kiosk.start();
+    document.addEventListener("bf:lang", paintCostumes);
+    document.addEventListener("bf:idle", reset);
+  });
+</script>
+</body>
+</html>

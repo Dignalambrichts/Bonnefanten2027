@@ -1,0 +1,56 @@
+{
+  "_note": "Real hardware, from Samsung's spec pages (checked 8 Dec 2026). Both panels are landscape 16:9 at native 3840x2160. Design canvas is 1920x1080 scaled x2 by the display, so every size in CSS is in 'canvas px' and the stage is scaled to fit any window.",
+  "design": {
+    "width": 1920,
+    "height": 1080,
+    "scaleToNative": 2,
+    "aspect": "16:9",
+    "orientation": "landscape"
+  },
+  "screens": {
+    "QM43B-T": {
+      "role": "Touch. Runs tarot and bentogrid.",
+      "diagonalInch": 43,
+      "native": {
+        "width": 3840,
+        "height": 2160
+      },
+      "pixelPitchMm": 0.245,
+      "activeAreaMm": {
+        "width": 940.8,
+        "height": 529.2,
+        "note": "derived: 3840 x 0.245 by 2160 x 0.245"
+      },
+      "outerSetMm": {
+        "width": 986.2,
+        "height": 584.4,
+        "depth": 56.7
+      },
+      "touch": "10-point capacitive",
+      "os": "Tizen 6.5, 16 GB",
+      "vesaMm": "200 x 200",
+      "pxPerMm": 2.041,
+      "minTouchTargetMm": 20,
+      "minTouchTargetCanvasPx": 41,
+      "pxPerMmNative": 4.082,
+      "note": "pxPerMm is on the 1920 design canvas. Native panel is exactly 2x. Buttons are never smaller than 20 mm (about 41 canvas px)."
+    },
+    "QM43C": {
+      "role": "No touch. Cannot run interactive installations without overlay or swap.",
+      "diagonalInch": 43,
+      "native": {
+        "width": 3840,
+        "height": 2160
+      },
+      "pixelPitchMm": 0.245,
+      "outerSetMm": {
+        "width": 969.5,
+        "height": 557.8,
+        "depth": 28.5
+      },
+      "touch": "none",
+      "vesaMm": "200 x 200"
+    }
+  },
+  "photobooth": "Own screen, camera and mini-PC. Not yet specified, so it follows the same 16:9 canvas. Orientation to be confirmed with the museum."
+}

@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "version": "0.1-dev",
+    "placeholder": true,
+    "note": "Structure only. Real costume overlays (transparent PNG, 16:9, same ratio as the camera frame 1280x720) and the sourced historical cost texts come from the museum. Cost texts must be checked by the museum: dyes, child labour, slavery."
+  },
+  "costumes": [
+    {
+      "id": "kostuum-01",
+      "overlay": "../assets/costumes/kostuum-01.svg",
+      "nl": {
+        "label": "Kostuum 01",
+        "cost": "Historische toelichting volgt van het museum."
+      },
+      "en": {
+        "label": "Costume 01",
+        "cost": "Historical explanation to come from the museum."
+      }
+    },
+    {
+      "id": "kostuum-02",
+      "overlay": "../assets/costumes/kostuum-02.svg",
+      "nl": {
+        "label": "Kostuum 02",
+        "cost": "Historische toelichting volgt van het museum."
+      },
+      "en": {
+        "label": "Costume 02",
+        "cost": "Historical explanation to come from the museum."
+      }
+    },
+    {
+      "id": "kostuum-03",
+      "overlay": "../assets/costumes/kostuum-03.svg",
+      "nl": {
+        "label": "Kostuum 03",
+        "cost": "Historische toelichting volgt van het museum."
+      },
+      "en": {
+        "label": "Costume 03",
+        "cost": "Historical explanation to come from the museum."
+      }
+    },
+    {
+      "id": "kostuum-04",
+      "overlay": "../assets/costumes/kostuum-04.svg",
+      "nl": {
+        "label": "Kostuum 04",
+        "cost": "Historische toelichting volgt van het museum."
+      },
+      "en": {
+        "label": "Costume 04",
+        "cost": "Historical explanation to come from the museum."
+      }
+    }
+  ]
+}

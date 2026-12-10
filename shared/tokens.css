@@ -1,0 +1,93 @@
+/* Bonnefanten house style tokens.
+
+   SOURCES
+   1. "Kleuren keuzes" PDF from Sophie (Dec 2026): the exhibition redesign palette.
+      Hex values sampled from the swatches; the museum's own references are the
+      NCS (S ....) and RAL codes in the comments.
+   2. bonnefanten.nl (identity by Barnbrook, 2020): the website brand pairs, read
+      from the site's own CSS variables (--bonnefanten-bg / --bonnefanten-primary).
+   FONTS + LOGO: licensed, not delivered yet. Libre Franklin is the stand-in. */
+
+@import url("./fonts.css");
+
+:root {
+  /* 1. Exhibition palette (Sophie) */
+  --bf-lichtolijf:  #9baa9c; /* S 2010-G10Y */
+  --bf-donkerolijf: #67776a; /* S 5010-G10Y */
+  --bf-bordeaux:    #a01c3c; /* S 2070-R */
+  --bf-petrol:      #44666d; /* S 5020-B10G, RAL 5009 */
+  --bf-lichtgroen:  #0bb591; /* S 1055-B90G */
+  --bf-donkergroen: #055e50; /* S 5030-B90G, RAL 6016 */
+  --bf-roze:        #e0a89d; /* S 1020-Y80R */
+  --bf-lichtroze:   #dbbfb7; /* S 0907-Y70R */
+  --bf-zand:        #94865f; /* S 3030-Y */
+  --bf-lichtblauw:  #74a3b2; /* S 2030-B10G */
+  --bf-donkerroze:  #8c6761; /* S 4020-Y90R */
+  --bf-donkerblauw: #313e44; /* S 7020-B10G */
+  --bf-felrood:     #f45c4a; /* S 0585-Y80R, RAL 3000 */
+  --bf-felblauw:    #0187cf; /* S 1565-B, RAL 5015 */
+  --bf-donkergrijs: #585d5d; /* S 6500-N */
+  --bf-lichtgrijs:  #b8b3af; /* S 2502-Y */
+  --bf-rossigeel:   #fbb049; /* S 1060-Y20R, RAL 1003 */
+  --bf-lanzblauw:   #1f4a68; /* S 5540-R90B */
+  --bf-wit:         #ffffff; /* Bonnefantenwit */
+
+  /* 2. Website brand: each page is ONE saturated colour on a pastel field */
+  --bf-web-yellow:   #ffd100;
+  --bf-web-yellow-p: #ffe79a;
+  --bf-web-yellow-pp:#faf5b8;
+  --bf-web-red:      #f9423a;
+  --bf-web-red-v:    #ff4438;
+  --bf-web-pink-p:   #fedacd;
+  --bf-web-pink:     #fdcdc0;
+  --bf-web-teal:     #216d6a;
+  --bf-web-teal-b:   #276d6a;
+  --bf-web-purple:   #7841b3;
+  --bf-web-lilac:    #cfb3e4;
+  --bf-web-burgundy: #ab3c4e;
+  --bf-web-sand:     #b6a782;
+  --bf-web-text:     #575756;
+
+  /* Roles. Dark mode for a gallery wall; the accent is the museum yellow. */
+  --bf-bg: var(--bf-donkerblauw);
+  --bf-bg-soft: #2a353a;
+  --bf-surface: #3a484e;
+  --bf-ink: #f7f3ee;
+  --bf-ink-dim: #c9c4be;
+  --bf-accent: var(--bf-web-yellow);
+  --bf-accent-ink: #1d2427;
+  --bf-line: rgba(247, 243, 238, 0.22);
+
+  /* Type: real fonts first, stand-in last. The fallback is what shows today. */
+  --bf-font-display: "BonnefantenBlock", "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
+  --bf-font-gothic:  "BonnefantenGothic", "Libre Franklin", Arial, sans-serif;
+  --bf-font-slab:    "BonnefantenSlab", "Libre Franklin", Arial, sans-serif;
+  --bf-font-body:    "StyreneRegular", "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
+  --bf-font-strong:  "StyreneBold", "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
+  --bf-display-weight: 800; /* the stand-in is a variable font; real Block is a single weight */
+  --bf-display-transform: uppercase;
+
+  /* Scale on the 1920 x 1080 design canvas (2.04 canvas px = 1 mm on the QM43B-T) */
+  --bf-step-1: 24px;
+  --bf-step-2: 30px;
+  --bf-step-3: 40px;
+  --bf-step-4: 64px;
+  --bf-step-5: 104px;
+  --bf-space: 32px;
+  --bf-touch: 84px;       /* minimum touch target, about 41 mm */
+
+  /* Signature shape: the website cuts the corners at 45 degrees instead of rounding them */
+  --bf-cut: 20px;
+  --bf-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+
+  --bf-idle-ms: 45000;
+}
+
+/* Cut-corner shape, same polygon idea as the museum's buttons */
+.cut {
+  clip-path: polygon(
+    var(--bf-cut) 0, calc(100% - var(--bf-cut)) 0, 100% var(--bf-cut),
+    100% calc(100% - var(--bf-cut)), calc(100% - var(--bf-cut)) 100%,
+    var(--bf-cut) 100%, 0 calc(100% - var(--bf-cut)), 0 var(--bf-cut)
+  );
+}

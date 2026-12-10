@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bonnefanten · Het Gerucht</title>
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+  /* Stage 1920x1080. Header strip 150px, grid below. 4 columns x 3 rows of 1:1 cells,
+     with 2x1, 1x2 and 2x2 blocks. 13 stories fill it with room to scroll sideways. */
+  .head {
+    position: absolute; left: 48px; right: 48px; top: 100px; height: 96px;
+    display: flex; align-items: flex-end; justify-content: space-between;
+  }
+  .head h1 { font-size: 92px; color: var(--bf-accent); line-height: .9; }
+  .head p  { margin: 0; font-size: 28px; color: var(--bf-ink-dim); padding-bottom: 8px; }
+
+  .viewport { position: absolute; left: 0; right: 0; top: 226px; bottom: 0; overflow: hidden; }
+  .track {
+    position: absolute; left: 48px; top: 0; height: 100%;
+    display: grid; grid-auto-flow: column dense;
+    grid-template-rows: repeat(2, 1fr);
+    grid-auto-columns: 560px;
+    gap: 18px; padding-bottom: 56px;
+    transition: transform 900ms cubic-bezier(.3,.8,.3,1);
+  }
+
+  .tile {
+    position: relative; overflow: hidden; text-align: left;
+    background: var(--c, var(--bf-web-yellow)); color: var(--ink, #1d2427);
+    padding: 28px 32px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    clip-path: polygon(var(--bf-cut) 0, 100% 0, 100% calc(100% - var(--bf-cut)), calc(100% - var(--bf-cut)) 100%, 0 100%, 0 var(--bf-cut));
+    transition: transform 200ms ease, filter 200ms ease;
+  }
+  .tile:active, .tile.is-focus { transform: scale(.985); filter: brightness(1.08); }
+  .s-2x1 { grid-column: span 2; }
+  .s-1x2 { grid-row: span 2; }
+  .s-2x2 { grid-column: span 2; grid-row: span 2; }
+
+  .kicker {
+    align-self: flex-start; font-family: var(--bf-font-strong); font-size: 20px; letter-spacing: .14em;
+    text-transform: uppercase; padding: 6px 14px; background: #1d2427; color: #fff;
+  }
+  .tile h3 { font-family: var(--bf-font-display); font-weight: var(--bf-display-weight); text-transform: none;
+             font-size: 40px; line-height: 1.04; letter-spacing: -0.012em; }
+  .s-2x1 h3 { font-size: 54px; }
+  .s-1x2 h3 { font-size: 52px; }
+  .s-2x2 h3 { font-size: 92px; line-height: .98; }
+  .tile .sub { display: none; font-size: 32px; line-height: 1.25; margin: 14px 0 0; opacity: .9; }
+  .s-2x2 .sub { display: block; }
+  .meta { display: flex; align-items: center; justify-content: space-between; font-size: 20px; letter-spacing: .1em;
+          text-transform: uppercase; font-family: var(--bf-font-strong); opacity: .8; }
+  .tile .thumb { position: absolute; right: -10px; top: -10px; width: 36%; aspect-ratio: 1; opacity: .0; }
+
+  /* Reader */
+  .reader { position: absolute; inset: 0; display: none; z-index: 30; background: var(--c); color: var(--ink); }
+  .reader.is-open { display: grid; grid-template-columns: 760px 1fr; }
+  .r-art { position: relative; background: #e9e2d3; }
+  .r-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .r-body { padding: 130px 110px 60px 80px; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; gap: 24px; }
+  .r-body::-webkit-scrollbar { display: none; }
+  .r-body h2 { font-size: 78px; text-transform: none; line-height: 1.0; letter-spacing: -0.015em; }
+  .r-body .sub { font-size: 38px; line-height: 1.2; font-family: var(--bf-font-strong); margin: 0; }
+  .r-body .text p { font-size: 32px; line-height: 1.42; margin: 0 0 22px; }
+  .related { font-family: var(--bf-font-strong); font-size: 26px; letter-spacing: .06em; text-transform: uppercase;
+             padding: 14px 20px; background: rgba(0,0,0,.14); align-self: flex-start; }
+  .comments { display: flex; flex-direction: column; gap: 16px; margin-top: 8px; }
+  .comments h4 { margin: 0; font-family: var(--bf-font-strong); font-size: 24px; letter-spacing: .18em; text-transform: uppercase; }
+  .cm { background: #fff; color: #1d2427; padding: 18px 24px; font-size: 28px; line-height: 1.3;
+        clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px); }
+  .cm.sub { margin-left: 56px; font-family: var(--bf-font-body); font-size: 26px; }
+  .cm b { display: block; font-family: var(--bf-font-strong); font-size: 22px; letter-spacing: .06em; margin-bottom: 4px; color: #58626a; }
+  .cm.anon b { font-style: italic; }
+  .closebtn { position: absolute; right: 48px; top: 36px; z-index: 40; min-height: var(--bf-touch); padding: 0 40px;
+              font-family: var(--bf-font-strong); font-size: 28px; letter-spacing: .1em; text-transform: uppercase;
+              background: #1d2427; color: #fff;
+              clip-path: polygon(var(--bf-cut) 0, 100% 0, 100% calc(100% - var(--bf-cut)), calc(100% - var(--bf-cut)) 100%, 0 100%, 0 var(--bf-cut)); }
+  .note { font-size: 24px; opacity: .7; }
+
+  .progress { position: absolute; left: 48px; right: 48px; bottom: 14px; height: 8px; background: rgba(255,255,255,.14); }
+  .progress i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--bf-accent); width: 20%; transition: left 400ms ease; }
+  body.idle .progress i { background: var(--bf-web-red); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">BF</span><a class="backlink" href="../" data-i18n="common.back">Terug</a></div>
+    <div class="langswitch" role="group" aria-label="Taal / Language">
+      <button data-lang-btn="nl">NL</button>
+      <button data-lang-btn="en">EN</button>
+    </div>
+  </header>
+
+  <div class="head">
+    <h1 data-i18n="bento.title">Het Gerucht</h1>
+    <p data-i18n="bento.lead">Tik op een bericht voor het hele verhaal.</p>
+  </div>
+
+  <div class="viewport" id="viewport"><div class="track" id="track"></div></div>
+  <div class="progress"><i id="prog"></i></div>
+
+  <section class="reader" id="reader" aria-live="polite">
+    <button class="closebtn" id="close" data-i18n="bento.close">Sluiten</button>
+    <div class="r-art"><img id="r-img" alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></div>
+    <div class="r-body" id="r-body"></div>
+  </section>
+</div>
+
+<script src="../shared/stage.js"></script>
+<script src="../shared/i18n.js"></script>
+<script src="../shared/kiosk.js"></script>
+<script>
+  let items = [];
+  const track = document.getElementById("track");
+  const reader = document.getElementById("reader");
+  const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
+  const D = () => BF.i18n.dict;
+
+  /* If the English text is not delivered yet, fall back to Dutch and say so. */
+  function copyOf(it) {
+    const en = it.en, nl = it.nl;
+    if (BF.i18n.lang === "en" && en && en.body && en.body.length) return { c: en, translated: true };
+    return { c: nl, translated: BF.i18n.lang === "nl" };
+  }
+
+  function paint() {
+    track.innerHTML = "";
+    items.forEach((it) => {
+      const { c } = copyOf(it);
+      const b = el("button", "tile s-" + it.size);
+      b.style.setProperty("--c", `var(${it.bg})`);
+      b.style.setProperty("--ink", it.ink);
+      b.dataset.id = it.id;
+      b.innerHTML = `
+        ${c.kicker ? `<span class="kicker">${esc(c.kicker)}</span>` : `<span></span>`}
+        <div><h3>${esc(c.title)}</h3>${c.subtitle ? `<p class="sub">${esc(c.subtitle)}</p>` : ""}</div>
+        <div class="meta"><span>${esc(D()["bento.comments"])} ${(it.nl.comments || []).length}</span><span>${esc(D()["bento.readmore"])} →</span></div>`;
+      b.addEventListener("click", () => openItem(it));
+      track.appendChild(b);
+    });
+  }
+
+  function openItem(it) {
+    const { c, translated } = copyOf(it);
+    reader.style.setProperty("--c", `var(${it.bg})`);
+    reader.style.setProperty("--ink", it.ink);
+    document.getElementById("r-img").src = it.image;
+    const body = document.getElementById("r-body");
+    const u = D()["bento.nousername"];
+    body.innerHTML = `
+      ${c.kicker ? `<span class="kicker" style="align-self:flex-start;font-family:var(--bf-font-strong);font-size:22px;letter-spacing:.14em;text-transform:uppercase;padding:8px 18px;background:#1d2427;color:#fff">${esc(c.kicker)}</span>` : ""}
+      <h2>${esc(c.title)}</h2>
+      ${c.subtitle ? `<p class="sub">${esc(c.subtitle)}</p>` : ""}
+      ${!translated ? `<p class="note">${esc(D()["bento.entranslation"])}</p>` : ""}
+      <div class="text">${(c.body || []).map((p) => `<p>${esc(p)}</p>`).join("")}</div>
+      ${c.related ? `<div class="related">${esc(D()["bento.related"])}: ${esc(c.related)}</div>` : ""}
+      ${(c.comments || []).length ? `<div class="comments"><h4>${esc(D()["bento.comments"])}</h4>${c.comments.map((m) =>
+        `<div class="cm ${m.kind === "sub" ? "sub" : ""} ${m.user ? "" : "anon"}"><b>${esc(m.user || u)}</b>${esc(m.text)}</div>`).join("")}</div>` : ""}`;
+    body.scrollTop = 0;
+    reader.classList.add("is-open");
+    BF.kiosk.wake();
+  }
+
+  function closeReader() { reader.classList.remove("is-open"); }
+
+  /* Horizontal paging: the grid is wider than the screen. Drag/swipe or use auto mode. */
+  let offset = 0, maxOffset = 0;
+  function measure() {
+    const vw = 1920 - 96;
+    maxOffset = Math.max(0, track.scrollWidth - vw);
+    const prog = document.getElementById("prog");
+    const frac = maxOffset ? offset / maxOffset : 0;
+    prog.style.width = Math.max(10, (vw / (track.scrollWidth || 1)) * 100) + "%";
+    prog.style.left = (frac * (100 - parseFloat(prog.style.width))) + "%";
+  }
+  function setOffset(o) {
+    offset = Math.max(0, Math.min(maxOffset, o));
+    track.style.transform = `translateX(${-offset}px)`;
+    measure();
+  }
+  (function drag() {
+    const vp = document.getElementById("viewport");
+    let down = false, sx = 0, so = 0, moved = 0;
+    vp.addEventListener("pointerdown", (e) => { down = true; sx = e.clientX; so = offset; moved = 0; track.style.transition = "none"; });
+    window.addEventListener("pointermove", (e) => { if (!down) return; const k = BF.stage.scale; const dx = (e.clientX - sx) / k; moved = Math.max(moved, Math.abs(dx)); setOffset(so - dx); });
+    window.addEventListener("pointerup", () => { down = false; track.style.transition = ""; });
+    vp.addEventListener("click", (e) => { if (moved > 12) { e.stopPropagation(); e.preventDefault(); } }, true);
+  })();
+
+  /* Auto mode: nobody touched it for a while, so walk the feed and open stories by themselves. */
+  let autoTimer = null, ai = 0;
+  function startAuto() {
+    closeReader(); stopAuto(); ai = 0;
+    const tiles = () => [...track.querySelectorAll(".tile")];
+    const step = () => {
+      const t = tiles(); if (!t.length) return;
+      const tile = t[ai % t.length];
+      t.forEach((x) => x.classList.remove("is-focus"));
+      tile.classList.add("is-focus");
+      setOffset(tile.offsetLeft - 48);
+      const it = items.find((x) => x.id === tile.dataset.id);
+      autoTimer = setTimeout(() => {
+        if (it) openItem(it);
+        autoTimer = setTimeout(() => { closeReader(); ai++; autoTimer = setTimeout(step, 700); }, 9000);
+      }, 2600);
+    };
+    step();
+  }
+  function stopAuto() { clearTimeout(autoTimer); autoTimer = null; track.querySelectorAll(".tile.is-focus").forEach((x) => x.classList.remove("is-focus")); }
+
+  document.getElementById("close").addEventListener("click", closeReader);
+
+  Promise.all([
+    BF.i18n.init({ src: "../content/ui.json" }),
+    fetch("../content/bento.json").then((r) => r.json())
+  ]).then(([, data]) => {
+    items = data.items;
+    paint(); setTimeout(() => { measure(); setOffset(0); }, 50);
+    BF.kiosk.start();
+    document.addEventListener("bf:lang", () => { paint(); setTimeout(measure, 50); if (reader.classList.contains("is-open")) closeReader(); });
+    document.addEventListener("bf:idle", startAuto);
+    document.addEventListener("bf:active", () => { stopAuto(); });
+  });
+</script>
+</body>
+</html>

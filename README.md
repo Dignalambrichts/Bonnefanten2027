@@ -1,0 +1,96 @@
+# Bonnefanten · interactive installations, base build v0.2
+
+Three local-first installations for the exhibition opening **11 March 2027**.
+Plain HTML, CSS and JS. No framework, no build step, no CDN, no internet.
+
+```bash
+cd bonnefanten
+python3 -m http.server 8080      # then open http://localhost:8080
+```
+
+Serve it over HTTP (not file://), the screens load their content from `content/*.json`.
+
+## The screens it is built for (measured, not guessed)
+
+| | QM43B-T (touch) | QM43C (no touch) |
+| --- | --- | --- |
+| Native resolution | 3840 x 2160, 16:9 landscape | 3840 x 2160, 16:9 landscape |
+| Pixel pitch | 0.245 mm | 0.245 mm |
+| Active picture area | about 940.8 x 529.2 mm (derived) | same panel size |
+| Outer size (W x H x D) | 986.2 x 584.4 x 56.7 mm | 969.5 x 557.8 x 28.5 mm |
+| Touch | 10-point capacitive | **none** |
+| OS | Tizen 6.5, 16 GB | Tizen |
+
+Source: Samsung spec pages for both models, checked 8 Dec 2026. Full numbers in `shared/screens.json`.
+
+**How the code uses this.** Every screen is drawn on a fixed 1920 x 1080 stage that is scaled as
+one piece to the window (`shared/stage.js`). On the 3840 x 2160 panel that is exactly x2.
+So 1 mm on the QM43B-T is 2.04 canvas px. Measured on the real-size render:
+
+- back button 60 x 41 mm, language buttons 53 x 31 mm, tarot cards 147 x 197 mm
+- nothing a visitor must touch is smaller than 20 mm (`--bf-touch` = 84 px, about 41 mm)
+
+Add `?grid` to any URL for a ruler overlay (each square = 10 mm on the real panel) and
+`?debug` for a scale readout. The photobooth's own screen is not specified yet, it follows the same 16:9 stage.
+
+**Consequence to flag to the museum:** the QM43C has no touch, so it cannot run the tarot or the
+bentogrid as ordered. It needs a touch overlay or a second QM43B-T.
+
+## Branding
+
+Taken from two sources, both in `shared/tokens.css`:
+
+1. **Sophie's "Kleuren keuzes" PDF**: the 18 exhibition colours (hex sampled from the swatches, NCS and RAL codes kept in comments).
+2. **bonnefanten.nl** (identity by Barnbrook, 2020): each page is one saturated colour on a pastel field
+   (`#ffd100` yellow, `#f9423a` red, `#216d6a` teal, `#7841b3` purple), and shapes have 45-degree cut corners instead of rounded ones.
+   The cut corners are used on every button and tile.
+
+**Fonts are not the museum's yet.** The museum uses three custom typefaces (Bonnefanten Block, Gothic, Slab by
+Barnbrook) plus Styrene and Univers Condensed. Those are licensed, so they are NOT copied. Libre Franklin
+(free, and already the fallback in the museum's own CSS) is bundled locally as a stand-in. When the files
+arrive: drop them in `assets/fonts/`, uncomment the lines in `shared/fonts.css`. Nothing else changes.
+The logo (the Bonnefanten wordmark) is also still to come as a file.
+
+## What is real and what is placeholder
+
+| Piece | State |
+| --- | --- |
+| Tarot card I "De Schepping" | **Real**: front, text-back upright, text-back reversed (from Sophie) |
+| Tarot cards II to XII, all 24 meanings | Placeholder. The cards already carry their texts in the art, so this is 11 more cards x (front, back, reversed back) |
+| Bento text | **Real**: 13 gossip stories with 32 reader comments (Sophie's docx), Dutch only |
+| Bento paintings | Placeholder images, to come |
+| Bento English | To come. The screen falls back to Dutch and says so |
+| Bento commenter usernames | 21 of 32 comments have none yet (Sophie said so). Shown as "anoniem", not invented |
+| Photobooth costumes + cost texts | Placeholder |
+| Colours | **Real** |
+| Fonts, logo | Stand-in, see above |
+
+## Where each delivery goes
+
+| Arrives | Goes in |
+| --- | --- |
+| Tarot cards | `content/tarot.json` + `assets/cards/`. Keep ids, 3 images per card |
+| Bento painting images | `assets/bento/item-NN.svg` (any png/jpg, update `image` in `content/bento.json`) |
+| English bento text | the `en` block of each item in `content/bento.json` |
+| Costumes + cost texts | `content/costumes.json` + `assets/costumes/` (transparent PNG, 16:9) |
+| Fonts, logo | `assets/fonts/` + `shared/fonts.css` |
+
+## Behaviour already built
+
+- **Tarot** ("kaart van de dag", Sophie's concept): pick a face-down card, it flips, drawn upright or reversed at random
+  (12 x 2 = 24 readings). The background changes to a new brand colour on every draw (Sophie's idea).
+- **Bentogrid** ("Het Gerucht"): scrolling gossip feed, tap a story for the full text and reader comments. After
+  45 s without touch it starts walking through the feed and opening stories by itself (auto mode).
+  Tile layout is gap-free and every headline fits whole, checked by measurement.
+- **Photobooth**: camera, costume overlay, 3-2-1 capture, cost reveal. The photo lives in memory only, never uploaded or saved.
+- **Language**: NL/EN switch, or `?lang=nl` / `?lang=en` to lock a kiosk.
+- **Idle**: 45 s (`--bf-idle-ms`), every screen resets.
+
+## Still open
+
+1. Tarot cards II to XII, English, bento paintings and English, costumes, fonts, logo.
+2. Update route: local-first means no remote fixes. USB or a museum staff member with access, to be agreed.
+3. GDPR for the photobooth: nothing is stored in this build. Confirm that is what the museum wants.
+4. Hardware: QM43C has no touch. Photobooth needs its own screen, camera and mini-PC.
+5. Installation date, who is on site, who tests on the panels, travel (not in the quote).
+6. Sophie noted the bento text still needs an editorial round.

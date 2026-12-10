@@ -1,0 +1,73 @@
+@import url("./tokens.css");
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0; padding: 0; height: 100%; width: 100%;
+  background: #000;
+  color: var(--bf-ink);
+  font-family: var(--bf-font-body);
+  font-size: var(--bf-step-2);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* The stage is always exactly 1920 x 1080 and is scaled as one piece to fit
+   the window. On the 43" panel (3840 x 2160) that is exactly x2. */
+#stage {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 1920px; height: 1080px;
+  transform-origin: 0 0;
+  background: var(--bf-bg);
+  overflow: hidden;
+}
+
+h1, h2, h3 { font-family: var(--bf-font-display); font-weight: var(--bf-display-weight); text-transform: var(--bf-display-transform); line-height: 1.0; margin: 0; letter-spacing: -0.015em; }
+h1 { font-size: var(--bf-step-5); }
+h2 { font-size: var(--bf-step-4); }
+h3 { font-size: var(--bf-step-3); }
+p  { line-height: 1.45; margin: 0 0 1em; }
+a  { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
+img { -webkit-user-drag: none; }
+
+.topbar {
+  position: absolute; left: 48px; right: 48px; top: 36px;
+  display: flex; align-items: center; justify-content: space-between;
+  z-index: 10;
+}
+.brand {
+  display: flex; align-items: center; gap: 16px;
+  font-size: var(--bf-step-1); letter-spacing: .2em; text-transform: uppercase; color: var(--bf-ink-dim);
+}
+.brand-mark {
+  width: 48px; height: 48px; border: 2px solid var(--bf-line); border-radius: 8px;
+  display: grid; place-items: center; font-size: 18px; color: var(--bf-ink);
+}
+.backlink { min-height: var(--bf-touch); display: inline-flex; align-items: center; padding: 0 8px; }
+
+.langswitch { display: flex; gap: 8px; }
+.langswitch button {
+  min-width: 108px; min-height: 64px; padding: 0 28px;
+  font-family: var(--bf-font-strong); font-size: var(--bf-step-1); letter-spacing: .12em; color: var(--bf-ink);
+  border: 3px solid var(--bf-line);
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+.langswitch button[aria-pressed="true"] { background: var(--bf-accent); border-color: var(--bf-accent); color: var(--bf-accent-ink); font-weight: 800; }
+
+.hint { color: var(--bf-ink-dim); font-size: var(--bf-step-2); }
+:focus-visible { outline: 4px solid var(--bf-accent); outline-offset: 4px; }
+
+/* Developer overlay: add ?grid to see the real-world ruler (10 mm squares) */
+body.show-grid #stage::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 999;
+  background-image:
+    linear-gradient(to right, rgba(255,0,255,.28) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,0,255,.28) 1px, transparent 1px);
+  background-size: 20.408px 20.408px; /* 10 mm on the QM43B-T */
+}

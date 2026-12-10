@@ -1,0 +1,230 @@
+{
+  "meta": {
+    "version": "0.2-dev",
+    "note": "Card 1 (De Schepping) is the museum's real art: front, back with text upright, back with text reversed (the museum rotated the picture, the text stays readable). Cards 2-12 are placeholders. Each card = front art + 2 texts per orientation = 24 readings. Sophie: 'kaart van de dag' acts like a horoscope; the card can be drawn reversed. Background idea: a plain colour that changes when the card turns.",
+    "placeholder": true,
+    "cardSize": {
+      "w": 670,
+      "h": 1024,
+      "aspect": "670:1024"
+    }
+  },
+  "cards": [
+    {
+      "id": "01-de-schepping",
+      "numeral": "I",
+      "real": true,
+      "front": "../assets/cards/schepping-front.png",
+      "backUpright": "../assets/cards/schepping-back1.png",
+      "backReversed": "../assets/cards/schepping-back2.png",
+      "nl": {
+        "title": "De Schepping",
+        "betekenis": "Dolor sit amet. Consectetur adipiscing elit. (voorlopige tekst van het museum)",
+        "interpretatie": "Dolor sit amet. Consectetur adipiscing elit. (voorlopige tekst van het museum)"
+      },
+      "en": {
+        "title": "The Creation",
+        "betekenis": "Meaning to come from the museum.",
+        "interpretatie": "Interpretation to come from the museum."
+      }
+    },
+    {
+      "id": "02-kaart",
+      "numeral": "II",
+      "real": false,
+      "front": "../assets/cards/placeholder-front.svg",
+      "backUpright": null,
+      "backReversed": null,
+      "nl": {
+        "title": "Kaart II",
+        "betekenis": "Betekenis volgt van het museum.",
+        "interpretatie": "Interpretatie volgt van het museum."
+      },
+      "en": {
+        "title": "Card II",
+        "betekenis": "Meaning to come from the museum.",
+        "interpretatie": "Interpretation to come from the museum."
+      }
+    },
+    {
+      "id": "03-kaart",
+      "numeral": "III",
+      "real": false,
+      "front": "../assets/cards/placeholder-front.svg",
+      "backUpright": null,
+      "backReversed": null,
+      "nl": {
+        "title": "Kaart III",
+        "betekenis": "Betekenis volgt van het museum.",
+        "interpretatie": "Interpretatie volgt van het museum."
+      },
+      "en": {
+        "title": "Card III",
+        "betekenis": "Meaning to come from the museum.",
+        "interpretatie": "Interpretation to come from the museum."
+      }
+    },
+    {
+      "id": "04-kaart",
+      "numeral": "IV",
+      "real": false,
+      "front": "../assets/cards/placeholder-front.svg",
+      "backUpright": null,
+      "backReversed": null,
+      "nl": {
+        "title": "Kaart IV",
+        "betekenis": "Betekenis volgt van het museum.",
+        "interpretatie": "Interpretatie volgt van het museum."
+      },
+      "en": {
+        "title": "Card IV",
+        "betekenis": "Meaning to come from the museum.",
+        "interpretatie": "Interpretation to come from the museum."
+      }
+    },
+    {
+      "id": "05-kaart",
+      "numeral": "V",
+      "real": false,
+      "front": "../assets/cards/placeholder-front.svg",
+      "backUpright": null,
+      "backReversed": null,
+      "nl": {
+        "title": "Kaart V",
+        "betekenis": "Betekenis volgt van het museum.",
+        "interpretatie": "Interpretatie volgt van het museum."
+      },
+      "en": {
+        "title": "Card V",
+        "betekenis": "Meaning to come from the museum.",
+        "interpretatie": "Interpretation to come from the museum."
+      }
+    },
+    {
+      "id": "06-kaart",
+      "numeral": "VI",
+      "real": false,
+      "front": "../assets/cards/placeholder-front.svg",
+      "backUpright": null,
+      "backReversed": null,
+      "nl": {
+        "title": "Kaart VI",
+        "betekenis": "Betekenis volgt van het museum.",
+        "interpretatie": "Interpretatie volgt van het museum."
+      },
+      "en": {
+        "title": "Card VI",
+        "betekenis": "Meaning to come from the museum.",
+        "interpretatie": "Interpretation to come from the museum."
+      }
+    },
+    {
+      "id": "07-kaart",
+      "numeral": "VII",
+      "real": false,
+      "front": "../assets/cards/placeholder-front.svg",
+      "backUpright": null,
+      "backReversed": null,
+      "nl": {
+        "title": "Kaart VII",
+        "betekenis": "Betekenis volgt van het museum.",
+        "interpretatie": "Interpretatie volgt van het museum."
+      },
+      "en": {
+        "title": "Card VII",
+        "betekenis": "Meaning to come from the museum.",
+        "interpretatie": "Interpretation to come from the museum."
+      }
+    },
+    {
+      "id": "08-kaart",
+      "numeral": "VIII",
+      "real": false,
+      "front": "../assets/cards/placeholder-front.svg",
+      "backUpright": null,
+      "backReversed": null,
+      "nl": {
+        "title": "Kaart VIII",
+        "betekenis": "Betekenis volgt van het museum.",
+        "interpretatie": "Interpretatie volgt van het museum."
+      },
+      "en": {
+        "title": "Card VIII",
+        "betekenis": "Meaning to come from the museum.",
+        "interpretatie": "Interpretation to come from the museum."
+      }
+    },
+    {
+      "id": "09-kaart",
+      "numeral": "IX",
+      "real": false,
+      "front": "../assets/cards/placeholder-front.svg",
+      "backUpright": null,
+      "backReversed": null,
+      "nl": {
+        "title": "Kaart IX",
+        "betekenis": "Betekenis volgt van het museum.",
+        "interpretatie": "Interpretatie volgt van het museum."
+      },
+      "en": {
+        "title": "Card IX",
+        "betekenis": "Meaning to come from the museum.",
+        "interpretatie": "Interpretation to come from the museum."
+      }
+    },
+    {
+      "id": "10-kaart",
+      "numeral": "X",
+      "real": false,
+      "front": "../assets/cards/placeholder-front.svg",
+      "backUpright": null,
+      "backReversed": null,
+      "nl": {
+        "title": "Kaart X",
+        "betekenis": "Betekenis volgt van het museum.",
+        "interpretatie": "Interpretatie volgt van het museum."
+      },
+      "en": {
+        "title": "Card X",
+        "betekenis": "Meaning to come from the museum.",
+        "interpretatie": "Interpretation to come from the museum."
+      }
+    },
+    {
+      "id": "11-kaart",
+      "numeral": "XI",
+      "real": false,
+      "front": "../assets/cards/placeholder-front.svg",
+      "backUpright": null,
+      "backReversed": null,
+      "nl": {
+        "title": "Kaart XI",
+        "betekenis": "Betekenis volgt van het museum.",
+        "interpretatie": "Interpretatie volgt van het museum."
+      },
+      "en": {
+        "title": "Card XI",
+        "betekenis": "Meaning to come from the museum.",
+        "interpretatie": "Interpretation to come from the museum."
+      }
+    },
+    {
+      "id": "12-kaart",
+      "numeral": "XII",
+      "real": false,
+      "front": "../assets/cards/placeholder-front.svg",
+      "backUpright": null,
+      "backReversed": null,
+      "nl": {
+        "title": "Kaart XII",
+        "betekenis": "Betekenis volgt van het museum.",
+        "interpretatie": "Interpretatie volgt van het museum."
+      },
+      "en": {
+        "title": "Card XII",
+        "betekenis": "Meaning to come from the museum.",
+        "interpretatie": "Interpretation to come from the museum."
+      }
+    }
+  ]
+}

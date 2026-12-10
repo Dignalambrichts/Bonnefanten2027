@@ -1,0 +1,555 @@
+{
+ "meta": {
+  "version": "0.2-dev",
+  "placeholder": false,
+  "source": "Bentogrid met comments_SP.docx (Sophie Pinckers, Bonnefanten). Provisional text: Sophie says it still needs an editorial round and some commenters need a username.",
+  "vibe": "Gossip magazine (Prive) crossed with a social media feed, old chat forums and news sites. Misleading, exaggerated gossip about artists, with reader comments. Bright colours, striking headlines.",
+  "todo": [
+   "Painting image per item (high resolution) from the museum",
+   "English translations of all texts",
+   "Usernames for commenters marked needsUsername",
+   "Editorial pass on the text"
+  ]
+ },
+ "items": [
+  {
+   "id": "item-01",
+   "size": "2x2",
+   "bg": "--bf-web-yellow",
+   "ink": "#1d2427",
+   "image": "../assets/bento/item-01.svg",
+   "nl": {
+    "kicker": null,
+    "title": "Schokkend! Feestbeest Bega betaalt zware prijs",
+    "subtitle": "Wordt losbandigheid Haarlemse schilder Cornelis Bega uiteindelijk fataal…?",
+    "body": [
+     "Cor raakt maar niet uitgekeken op geile, dronken kerels in verlopen kroegen die zich met jonge meisjes amuseren. De gore kroegen waar hij zelf ook hele dagen rondhangt blijven een grote bron van inspiratie.",
+     "Volgens onze gewiekste schildersbiograaf Arnold Houbraken is Cor van jongs af aan al een ‘losse knaap’. Hoe los, kunnen we afleiden uit het feit dat zijn vader hem al vroeg het huis uitgooide. Geruchten doen de ronde dat een van zijn vele liefjes hem inmiddels heeft besmet met het dodelijke pestvirus. Wordt zijn veelwijverij hem nu fataal?"
+    ],
+    "related": null,
+    "comments": [
+     {
+      "user": null,
+      "needsUsername": true,
+      "kind": "comment",
+      "text": "Jeetje, wat een flutartikel is dit weer! Overdrijven is ook een vak. Houbraken heeft Bega helemaal nooit ontmoet. Cornelis is een hartstikke nette man, Houbraken wil gewoon sensatie zodat zijn boek beter verkoopt."
+     },
+     {
+      "user": null,
+      "needsUsername": true,
+      "kind": "comment",
+      "text": "Wat een goorlap, hij heeft t helemaal aan zichzelf te danken dat hij de pest heeft."
+     }
+    ]
+   },
+   "en": {
+    "kicker": null,
+    "title": "(translation to come)",
+    "subtitle": null,
+    "body": [],
+    "related": null,
+    "comments": []
+   }
+  },
+  {
+   "id": "item-06",
+   "size": "1x1",
+   "bg": "--bf-web-burgundy",
+   "ink": "#fff",
+   "image": "../assets/bento/item-06.svg",
+   "nl": {
+    "kicker": null,
+    "title": "Jean Grandjean ontkent grote sommen geld te hebben ontvangen van ‘sugardaddies”.",
+    "subtitle": "Leidt de jonge kunstenaar Jean Grandjean een schimmig dubbelleven?",
+    "body": [
+     "Vijftig jaar nadat de beruchte Bentvueghels werden opgeheven is jean Grandjean gespot in Rome. Lang was het onbekend waar hij het kapitaal vandaan haalde om deze reis te bekostigen, maar de redactie is gestuit op een sappig geheim binnen de intieme kring van Grandjean.",
+     "Onze Grote Jan blijkt thuis een groep oude, rijke kunstverzamelaars verleid te hebben om zijn reis naar Rome volledig te betalen. Hierdoor kan hij zich obsessief storten op het bestuderen van klassieke kunst en. Hoeft hij geen bijbaantje te zoeken. Zelf zegt een verontwaardigde Jean dat hij ‘kneiterhard gewerkt heeft’ voor zijn succes. Dat mag zeker zo wezen, maar zonder de financiële hulp van zijn sugardaddies was hij nu niet in Rome geweest!"
+    ],
+    "related": "Veelbelovende kunstenaar overlijdt op 29-jarige leeftijd: wie was Jean Grandjean?",
+    "comments": [
+     {
+      "user": "_Richard_68",
+      "needsUsername": false,
+      "kind": "comment",
+      "text": "Do You need a Sugardaddy? just slide Into my DM’s Baby.., I will Pay for everything"
+     },
+     {
+      "user": null,
+      "needsUsername": true,
+      "kind": "comment",
+      "text": "RES-PECT!!"
+     },
+     {
+      "user": null,
+      "needsUsername": true,
+      "kind": "comment",
+      "text": "WAT IS HIER NU WEER ERGAAN!!!! deze ‘sugardaddies’ investeren gewoon SLIM in een toekomstig kunstenaar. NIKS VAN AANTREKKENB Jean! Ik weet zeker dat je later een groot kunstenaar wordt."
+     }
+    ]
+   },
+   "en": {
+    "kicker": null,
+    "title": "(translation to come)",
+    "subtitle": null,
+    "body": [],
+    "related": null,
+    "comments": []
+   }
+  },
+  {
+   "id": "item-09",
+   "size": "1x1",
+   "bg": "--bf-web-yellow-p",
+   "ink": "#1d2427",
+   "image": "../assets/bento/item-09.svg",
+   "nl": {
+    "kicker": null,
+    "title": "Een exclusief kijkje in de stoute fantasieën van Hendrik van Balen",
+    "subtitle": "Schilder Hendrik van Balen is altijd in voor een geile avond!",
+    "body": [
+     "Hendrik steekt zijn passie voor naakt duidelijk niet onder stoelen of banken ! Geen onderwerp te gek of hij schildert iedereen van zijn beste naakte kant!. De geliefde schilder brengt zijn publiek het hoofd op hol met zijn pikante naaktscènes van geliefde goden en godinnen. Man of vrouw, dat maakt hem geen bal uit: als iedereen maar zo min mogelijk kleren aan heeft. Geen wonder dat collega’s Jan Brueghel de Oude en Joos de Momper fan zijn!"
+    ],
+    "related": null,
+    "comments": [
+     {
+      "user": null,
+      "needsUsername": true,
+      "kind": "comment",
+      "text": "SCHANDALIG!!! HOEVEN WE NIET TE ZIEN! Dank u!"
+     },
+     {
+      "user": null,
+      "needsUsername": true,
+      "kind": "comment",
+      "text": "Jammer ook dat Jan Brueghel de Oude en Joos de Momper deze goorlap aan hun schilderijen laten meewerken."
+     },
+     {
+      "user": "anoniempje3",
+      "needsUsername": false,
+      "kind": "comment",
+      "text": "Weet iemand waar je Van Balens werk in het echt kunt zien? Asking for a friend…"
+     },
+     {
+      "user": null,
+      "needsUsername": true,
+      "kind": "sub",
+      "text": "Van Balen verkoopt zijn werk ook op klein formaat, voor onderweg ;). Het wordt ook discreet verzonden, als je vriend nog interesse heeft…"
+     }
+    ]
+   },
+   "en": {
+    "kicker": null,
+    "title": "(translation to come)",
+    "subtitle": null,
+    "body": [],
+    "related": null,
+    "comments": []
+   }
+  },
+  {
+   "id": "item-05",
+   "size": "1x2",
+   "bg": "--bf-web-pink-p",
+   "ink": "#1d2427",
+   "image": "../assets/bento/item-05.svg",
+   "nl": {
+    "kicker": null,
+    "title": "Rome of Rimini? Een uniek kijkje in de legendarische zuipvakantie van Bentvueghel Schellinks!",
+    "subtitle": "Schilder Willem Schellinks is vertrokken op studiereis naar Rome om zogenaamd de kneepjes van het vak van de grote Italiaanse meesters te leren.",
+    "body": [
+     "Uit een wel ingelichte bron blijkt echter dat Schellinks zich heeft aangesloten bij de Bentvueghels, een beruchte groep Nederlandse kunstenaars die in Rome vooral bekend staat om hun gigantische zuipfestijnen, bizarre inwijdingsrituelen en luidruchtige feesten.",
+     "Hoewel de jongens zich schijnheilig voordoen als de nette heren rechts op dit schilderij, lijkt hun gedrag meer op de bezopen paardrijles die je aan de linkerkant in beeld ziet.",
+     "Zijn dagboeken, die in de handen van schildersbiograaf Houbraken zijn terechtgekomen, schetsen wel een heel ander beeld. Moet dit de toekomstige generatie schilders voorstellen? Dat belooft niet veel goeds!"
+    ],
+    "related": null,
+    "comments": [
+     {
+      "user": null,
+      "needsUsername": true,
+      "kind": "comment",
+      "text": "Man man… allemaal van onze belastingcenten natuurlijk.."
+     },
+     {
+      "user": "Gallopertje01",
+      "needsUsername": false,
+      "kind": "comment",
+      "text": "Bezopen paardrijles?? Die witte merrie is ZO oncomfortabel. Kijk naar haar lichaamstaal. Haar achterpoten vliegen door de lucht en ze probeert deze zuiplap van haar af te gooien. Je hoort met liefde met een paard om te gaan! Op deze manier ka[lees meer…]"
+     },
+     {
+      "user": "nestelghat1596",
+      "needsUsername": false,
+      "kind": "comment",
+      "text": "Heerlijk mannen, doet me denken aan mijn eigen tijd bij de Bentvueghels. Chapeau, Spits! #Zuipssuuu!"
+     }
+    ]
+   },
+   "en": {
+    "kicker": null,
+    "title": "(translation to come)",
+    "subtitle": null,
+    "body": [],
+    "related": null,
+    "comments": []
+   }
+  },
+  {
+   "id": "item-08",
+   "size": "1x1",
+   "bg": "--bf-web-lilac",
+   "ink": "#1d2427",
+   "image": "../assets/bento/item-08.svg",
+   "nl": {
+    "kicker": null,
+    "title": "Hans Ewouts nauw ontsnapt aan de brandstapel: ‘Ik stond al tot aan mijn knieën in het vuur!’",
+    "subtitle": "Kunstenaar officieel verbannen!",
+    "body": [
+     "Hans Ewouts vreest voor zijn leven na ophef in de straten van Antwerpen. Argwanende buren zeggen dat Ewouts zich bij de Loïsten heeft aangesloten die ook wel bekend als een enge sekte met duivelse ideeën. Hun aanvoerder werd dan ook al op de brandstapel gegooid. De bange schilder is per direct op de vlucht geslagen met zijn (licht aangebrande) staart tussen de benen. Uit betrouwbare bronnen weten we ook dat deze ketter niet meer welkom is in zijn stad."
+    ],
+    "related": null,
+    "comments": [
+     {
+      "user": "LoySchaliedecker",
+      "needsUsername": false,
+      "kind": "comment",
+      "text": "Een sekte met duivelse ideeën? Hans schilderde onlangs nog een waanzinnig laatste avondmaal…Wat die protestanten doen is juist duivels! Mensen op de brandstapel gooien! Staat iemand erbij stil hoe heet zoiets wordt?"
+     },
+     {
+      "user": null,
+      "needsUsername": true,
+      "kind": "comment",
+      "text": "Net goed! Hun aanvoerder deed zich voor als doodnormale dakdekker….tss je kunt niemand meer vertrouwen."
+     }
+    ]
+   },
+   "en": {
+    "kicker": null,
+    "title": "(translation to come)",
+    "subtitle": null,
+    "body": [],
+    "related": null,
+    "comments": []
+   }
+  },
+  {
+   "id": "item-04",
+   "size": "1x2",
+   "bg": "--bf-web-purple",
+   "ink": "#fff",
+   "image": "../assets/bento/item-04.svg",
+   "nl": {
+    "kicker": "Showbizz nieuws!",
+    "title": "Mythische muzikant Orpheus zwaar teleurgesteld na confrontatie met onthutsend schilderij: ‘Had me voorgenomen om niet te huilen’",
+    "subtitle": "Orpheus, bij trouwe lezers bekend als een muziekicoon met een hartverscheurend verleden, is geschokt door een confrontatie met een schilderij.",
+    "body": [
+     "De geliefde muzikant was met zijn hoofd in de wolken toen de kunstenaar Roelant Savery vroeg of hij zijn leven kon “verschilderen” Hij had geen idee wat hij moest verwachten, maar een pijnlijke herinnering aan één van de moeilijkste gebeurtenissen uit zijn leven kwam totaal onverwacht.",
+     "Schokkend detail: Orpheus is zo verstopt achter in het schilderij, dat hij niet eens te zien is. De muzikant met zijn gouden stem vertelt de redactie met een brok in zijn keel dat ‘zijn naam alleen wordt gebruikt als promotiestunt’, en dat ‘Savery een gevoelloze egoïst is’. Wanneer lacht het geluk Orpheus eindelijk weer toe?"
+    ],
+    "related": "Orpheus verliest grote liefde door gebrek aan vertrouwen binnen relatie",
+    "comments": [
+     {
+      "user": "XWE_LOVE_ORPHEUSX",
+      "needsUsername": false,
+      "kind": "comment",
+      "text": "Iedereen moet hem ook altijd hebben!! Heeft hij niet genoeg meegemaakt!! Laat hem met RUST!!!!!"
+     },
+     {
+      "user": null,
+      "needsUsername": true,
+      "kind": "comment",
+      "text": "Staat meneertje niet meer in de belangstelling ?! Boe hoe…wat n ijdele sukkel. Savery is bekend dierspecialist. Orpheus had dit kunnen weten voordat hij deze klus aannam."
+     }
+    ]
+   },
+   "en": {
+    "kicker": null,
+    "title": "(translation to come)",
+    "subtitle": null,
+    "body": [],
+    "related": null,
+    "comments": []
+   }
+  },
+  {
+   "id": "item-02",
+   "size": "1x1",
+   "bg": "--bf-web-red",
+   "ink": "#fff",
+   "image": "../assets/bento/item-02.svg",
+   "nl": {
+    "kicker": null,
+    "title": "Marten van Cleve nog steeds depressief: ‘We gaan allemaal dood’",
+    "subtitle": "Schildert Marten van Cleve zich met deze heilige Hieronymus nog verder de depressie in?",
+    "body": [
+     "‘Sotten Cleef’ waarschijnlijk een familielid van de schilder, kwam eerder ook al veelvuldig in het nieuws vanwege zijn compleet doorgeslagen acties, zoals politici uitschelden en halfnaakt in zijn schilderskloffie over straat rennen. Aan dit schilderij te zien, lijkt het met Marten dezelfde kant op te gaan.",
+     "Met het doodshoofd, de gedoofde kaars en de tikkende klok wrijft hij ons onze sterfelijkheid keihard onder de neus. Hopelijk ziet Marten de wereld binnenkort weer een beetje rooskleuriger!"
+    ],
+    "related": null,
+    "comments": [
+     {
+      "user": null,
+      "needsUsername": true,
+      "kind": "comment",
+      "text": "Sotten Cleef is een hoax….kunnen jullie je niet beter informeren voordat jullie iets publiceren!!"
+     },
+     {
+      "user": "FakeNewsHunter",
+      "needsUsername": false,
+      "kind": "comment",
+      "text": "Jullie ‘bron’ Karel van Mander is het er zelf niet over eens of Sotten Cleef überhaupt heeft bestaan, laat staan dat hij familie is van Marten! Lees zijn vorige artikelen, hij haalt alle schilders door elkaar."
+     }
+    ]
+   },
+   "en": {
+    "kicker": null,
+    "title": "(translation to come)",
+    "subtitle": null,
+    "body": [],
+    "related": null,
+    "comments": []
+   }
+  },
+  {
+   "id": "item-07",
+   "size": "1x1",
+   "bg": "--bf-felblauw",
+   "ink": "#fff",
+   "image": "../assets/bento/item-07.svg",
+   "nl": {
+    "kicker": null,
+    "title": "Ex van Lucas van Uden is het zat: ‘Hij heeft me alles afgenomen’",
+    "subtitle": "Willemijntje van Branden openhartig: ‘Lucas is toxisch en seksverslaafd”",
+    "body": [
+     "Lucas van Uden, getalenteerde landschapsschilder voor onder andere Rubens, heeft Willemijntje van den Branden, single moeder, voor de notaris moeten beloven dat hij haar de komende 6 jaar alimentatie zal betalen. Uit betrouwbare bronnen blijkt dat hij de vader is van het kind. Opmerkelijk, want thuis heeft Van Uden al acht koters, waarvan er twee al vóór zijn huidige huwelijk met Anna van Woelput werden geboren. In de wandelgangen wordt zelfs gefluisterd dat hij ook met een derde ongehuwde vrouw, Agatha Musson, een kind heeft. De schilder zelf wil ons niet te woord staan. Landschapschilderen is duidelijk niet de enige hobby van deze oude boef!"
+    ],
+    "related": null,
+    "comments": [
+     {
+      "user": "Antieke_Frederieke",
+      "needsUsername": false,
+      "kind": "comment",
+      "text": "De man zijn privéleven is toch zijn eigen zaak… Als hij maar mooie kunst maakt. Ik zie prachtige landschappen van hem voorbij komen, niks mis mee. IWALY !"
+     },
+     {
+      "user": null,
+      "needsUsername": true,
+      "kind": "comment",
+      "text": "Typisch!…Domme wijven die er altijd weer met open ogen intrappen. En dan de mannen uitmelken natuurlijk!!"
+     }
+    ]
+   },
+   "en": {
+    "kicker": null,
+    "title": "(translation to come)",
+    "subtitle": null,
+    "body": [],
+    "related": null,
+    "comments": []
+   }
+  },
+  {
+   "id": "item-11",
+   "size": "1x1",
+   "bg": "--bf-web-red",
+   "ink": "#fff",
+   "image": "../assets/bento/item-11.svg",
+   "nl": {
+    "kicker": null,
+    "title": "Gênant! Feut onthult per ongeluk aanstootgevende gedrag van Bentvueghels.",
+    "subtitle": "Heeft de 19-jarige Christoffel Puytlink in dit werk per ongeluk zijn mond voorbij gepraat?",
+    "body": [
+     "De kunstenaar, bij het grote publiek bekend als brave specialist in dierschilderijen, kreeg bij zijn Bentveughelse ontgroening waar liters bier vloeiden, de treffende bijnaam “de Trechter”.",
+     "Tussen het wilde gedrag van de Bentvueghels en de krullerige chaos op deze schets is makkelijk een vergelijking te trekken. Had Puytlink al een aantal litertjes bier naar binnen geklokt toen hij dit neerkrabbelde?"
+    ],
+    "related": null,
+    "comments": [
+     {
+      "user": null,
+      "needsUsername": true,
+      "kind": "comment",
+      "text": "Gaaaaappp!...Wat een uitgemolken verhaal… Hoe vaak gaan jullie nog lezers clickbaiten met deze gerecyclede rotzooi?"
+     },
+     {
+      "user": null,
+      "needsUsername": true,
+      "kind": "comment",
+      "text": "Rome zou die Bentvueghels moeten verbannen! Stelletje zuiplappen zetten de hele stad op stelten. Ze brengen schaamte aan de Lage Landen. Ze mogen wat mij betreft lekker daar blijven…"
+     }
+    ]
+   },
+   "en": {
+    "kicker": null,
+    "title": "(translation to come)",
+    "subtitle": null,
+    "body": [],
+    "related": null,
+    "comments": []
+   }
+  },
+  {
+   "id": "item-10",
+   "size": "1x1",
+   "bg": "--bf-lichtgroen",
+   "ink": "#1d2427",
+   "image": "../assets/bento/item-10.svg",
+   "nl": {
+    "kicker": null,
+    "title": "Copycat alert! Loopt deze kunstenaar te koop met andermans werk?",
+    "subtitle": "Is Wallerant Vaillant, die in zijn kringen bekend staat als de uitvinder van de revolutionaire mezzotint techniek, een ordinaire bedrieger?",
+    "body": [
+     "Anonieme collega-kunstenaars (namen bekend bij de redactie) onthullen dat Vaillant helemaal niet de uitvinder van deze waanzinnige techniek is die ongekende diepte aan een ets geeft. Hij perfectioneerde hem weliswaar, maar hield zijn mond wijselijk potdicht toen mensen hem hiervoor alle roem schonken. Hebben we simpelweg te maken met een verlegen kunstenaar, of leggen we de verborgen motieven van copycat Vaillant hier bloot?"
+    ],
+    "related": null,
+    "comments": [
+     {
+      "user": "L.Von.Siegen",
+      "needsUsername": false,
+      "kind": "comment",
+      "text": "Goed dat deze oplichter eindelijk #exposed wordt! Wat n loser.."
+     },
+     {
+      "user": "PeaceLoveArt",
+      "needsUsername": false,
+      "kind": "comment",
+      "text": "Werken we als kunstenaars niet allemaal door op het werk van onze voorgangers? Niemand is origineel, je leert van je meesters en maakt het daarna eigen. Wees eens een beetje lief voor elkaar… De kunstwereld is al hard genoeg!"
+     }
+    ]
+   },
+   "en": {
+    "kicker": null,
+    "title": "(translation to come)",
+    "subtitle": null,
+    "body": [],
+    "related": null,
+    "comments": []
+   }
+  },
+  {
+   "id": "item-12",
+   "size": "2x1",
+   "bg": "--bf-web-teal",
+   "ink": "#fff",
+   "image": "../assets/bento/item-12.svg",
+   "nl": {
+    "kicker": null,
+    "title": "Vaderlandse trots: Wist jij dat deze wereldwijd succesvolle kunstenaar uit de Lage Landen komt?",
+    "subtitle": "Schilderen, ontwerpen, tekenen, beeldhouwen: Wat kan Peter de Witte AKA Candido niet, zou je denken!",
+    "body": [
+     "Peter verhuisde al op jonge leeftijd vanuit zijn geliefde geboortestad Brugge naar Italië. Waar hij vanwege zijn indrukwekkende talent en inzicht het schopte tot hofschilder van de hertogen van Beieren in München, een grote eer! In ieder schilderij toont hij zijn grote dankbaarheid aan God voor t talent dat hij hem heeft gegeven. Wij zijn trots op onze rasechte “Lage Lander” die in Italië én Beieren harten verovert! Wij zijn benieuwd naar wat we nog meer van hem te zien krijgen!"
+    ],
+    "related": null,
+    "comments": [
+     {
+      "user": null,
+      "needsUsername": true,
+      "kind": "comment",
+      "text": "Wat een topper, wat brengt ons mooie landje toch talent voort."
+     },
+     {
+      "user": null,
+      "needsUsername": true,
+      "kind": "comment",
+      "text": "‘Rasechte Lage Lander’, de beste jongen was 10 toen hij naar Italië verhuisde… Het is wel heel makkelijk om een succesvolle kunstenaar als ‘van ons’ te bestempelen. We hebben genoeg goede kunstenaars in eigen land!"
+     }
+    ]
+   },
+   "en": {
+    "kicker": null,
+    "title": "(translation to come)",
+    "subtitle": null,
+    "body": [],
+    "related": null,
+    "comments": []
+   }
+  },
+  {
+   "id": "item-13",
+   "size": "2x1",
+   "bg": "--bf-web-yellow",
+   "ink": "#1d2427",
+   "image": "../assets/bento/item-13.svg",
+   "nl": {
+    "kicker": null,
+    "title": "Adriana Spilberg vindt na 10 jaar opnieuw liefdesgeluk: ‘Ik moest echt even voor mezelf kiezen’",
+    "subtitle": "Adriana Spilberg, hofschilder aan het hof van de Palts, trouwt opnieuw na de vroegtijdige dood van haar eerste man, schilder Willem Breekvelt.",
+    "body": [
+     "In de hoffelijke kringen is het een publiek geheim dat haar vader Johannes haar dwong om met een schilder te trouwen, zodat ze zich op haar eigen kunst kon focussen. Wat een misvatting van Pa Spilberg! In drie jaar tijd kreeg ze drie kinderen, die ze na willems dood alleen moest opvoeden.",
+     "Tien jaar na Breekvelts dood lijkt ze smoorverliefd te zijn geworden op Eglon van de Neer, die ze ontmoette tijdens haar werkzaamheden aan het hof en afgelopen dinsdag luidde dan ook het ja-woord in Düsseldorf. Maakt Adriana een frisse start, of treedt ze in oude patronen door opnieuw met een schilder te trouwen? Wij wensen het nieuwe koppel in ieder geval veel geluk!"
+    ],
+    "related": "Drukte bij uitvaartstocht Willem Breekvelt, weduwe Adriana blijft alleen achter met drie kinderen",
+    "comments": [
+     {
+      "user": null,
+      "needsUsername": true,
+      "kind": "comment",
+      "text": "Wat een achterbaks, goor bericht. Hoe kun je zo over vrouwen praten? Adriana is veel meer dan de mannen waarmee ze trouwt! Ze is de eerste frescoschilderes uit Nederland, maar jullie focussen alleen maar op haar liefdesleven, in plaats van haar talent en succes."
+     },
+     {
+      "user": null,
+      "needsUsername": true,
+      "kind": "comment",
+      "text": "Ze is alleen maar succesvol door al die mannen om haar heen…"
+     },
+     {
+      "user": null,
+      "needsUsername": true,
+      "kind": "sub",
+      "text": "Weet je wel niet hoe moeilijk het is om als vrouwelijke kunstenaar naam te maken? Adriana zet alles op alles om te overleven. Dit schilderij is zo lang verborgen in een depot, goed dat het eindelijk wordt getoond!"
+     },
+     {
+      "user": null,
+      "needsUsername": true,
+      "kind": "comment",
+      "text": "gaaapp.."
+     }
+    ]
+   },
+   "en": {
+    "kicker": null,
+    "title": "(translation to come)",
+    "subtitle": null,
+    "body": [],
+    "related": null,
+    "comments": []
+   }
+  },
+  {
+   "id": "item-03",
+   "size": "1x1",
+   "bg": "--bf-web-teal",
+   "ink": "#fff",
+   "image": "../assets/bento/item-03.svg",
+   "nl": {
+    "kicker": null,
+    "title": "Schokkende uitbuiting en dierenmishandeling in atelier beruchte d’Hondecoeter",
+    "subtitle": "Haan getuigt: ‘Hij sloeg me en dreigde me te vermoorden’",
+    "body": [
+     "Achter dit vrolijke ogende schilderij gaan duistere waarheden schuil. Melchior d’Hondecoeter, wereldberoemd vanwege zijn dierstukken, wordt verdacht van ernstige dierenmishandeling. Dat onthult zijn gemartelde haan aan onze redactie. Volgens de tot tranen geroerde haan werden hij en collega’s dag en nacht gedwongen om te poseren in meest onmogelijke posities. Wie niet gehoorzaamde of niet urenlang stil stond maakte kennis met “het schildersstokje van d’Hondecoeter”. Dat is wel een heel mooi woord voor een ordinaire zweep! Tijdens een inval in zijn atelier werd zelfs een galg gevonden waarmee vogels kunnen worden opgezet.",
+     "Wat voor vuile streken verbergt deze schilder, die bekend staat als zeer gelovige man, nog meer in zijn goddeloze atelier?"
+    ],
+    "related": null,
+    "comments": [
+     {
+      "user": null,
+      "needsUsername": true,
+      "kind": "comment",
+      "text": "De woke jeugd kan tegenwoordig ook nergens meer tegen… We werken al eeuwenlang dag en nacht voor onze centen, deze haan is gewoon soft. Die schilder doet netjes zijn werk, die haan is zeker jaloers en saboteert hem."
+     },
+     {
+      "user": "vegan_life",
+      "needsUsername": false,
+      "kind": "comment",
+      "text": "Afgrijselijk dat mensen zo met dieren omgaan! Kunnen we die galg niet in d’Hondecoeters hol duwen! Ik doe mee!"
+     }
+    ]
+   },
+   "en": {
+    "kicker": null,
+    "title": "(translation to come)",
+    "subtitle": null,
+    "body": [],
+    "related": null,
+    "comments": []
+   }
+  }
+ ]
+}
