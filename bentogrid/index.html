@@ -6,171 +6,196 @@
 <title>Bonnefanten · Het Gerucht</title>
 <link rel="stylesheet" href="../shared/base.css">
 <style>
-  /* Stage 1920x1080. Masthead strip, then a sideways-scrolling rack of pages.
-     Each page is dressed like a gossip weekly: folio bar, screaming headline,
-     reaction count, sticker. 2 rows of pages, so headlines stay full size. */
+  /* Het Gerucht: one tabloid front page, 1920x1080, nothing scrolls.
+     Structure follows a real front page: strip, masthead, lead + columns,
+     a bottom rail of teasers, and a dark footer bar. All 13 stories are
+     visible at once; tapping any block opens the full story. */
 
-  /* Masthead ---------------------------------------------------------------- */
-  .masthead { position: absolute; left: 48px; right: 48px; top: 96px; }
-  .masthead .rule { height: 6px; background: var(--bf-ink); }
-  .masthead .rule.thin { height: 3px; margin-top: 4px; }
-  .mast-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; padding: 10px 0 12px; }
+  body { background: #141a1c; }
+  #stage { background: var(--paper); }
+
+  :root {
+    --paper: #f7f3ee;
+    --ink-hard: #1d2427;
+    --rule: #1d2427;
+    --red: var(--bf-web-red);
+    --yellow: var(--bf-web-yellow);
+    --margin: 36px;
+  }
+
+  /* header sits on paper, so the shared light-on-dark header needs ink colours */
+  .topbar { left: var(--margin); right: var(--margin); top: 6px; }
+  .topbar .brand { color: var(--ink-hard); }
+  .topbar .brand-mark { border-color: rgba(29,36,39,.35); color: var(--ink-hard); }
+  .topbar .backlink { color: var(--ink-hard); }
+  .langswitch button { color: var(--ink-hard); border-color: rgba(29,36,39,.35); }
+  .langswitch button[aria-pressed="true"] { background: var(--ink-hard); border-color: var(--ink-hard); color: var(--paper); }
+
+  /* ---------- newspaper furniture ---------- */
+  .strip {
+    position: absolute; left: var(--margin); right: var(--margin); top: 78px; height: 34px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-family: var(--bf-font-strong); font-size: 19px; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--ink-hard); border-bottom: 2px solid var(--rule);
+  }
+  .strip .mid { letter-spacing: .1em; opacity: .8; }
+
+  .masthead {
+    position: absolute; left: var(--margin); right: var(--margin); top: 118px; height: 116px;
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 24px;
+    border-bottom: 6px solid var(--rule); padding-bottom: 10px;
+  }
   .masthead h1 {
     font-family: var(--bf-font-display); font-weight: var(--bf-display-weight);
-    font-size: 104px; line-height: .82; letter-spacing: -0.03em; color: var(--bf-ink); margin: 0;
+    font-size: 104px; line-height: .78; letter-spacing: -0.035em; margin: 0; color: var(--ink-hard);
   }
-  .masthead h1 em { font-style: normal; color: var(--bf-web-red); }
-  .issue {
-    font-family: var(--bf-font-strong); font-size: 22px; letter-spacing: .22em; text-transform: uppercase;
-    color: var(--bf-ink); text-align: right; line-height: 1.5; padding-bottom: 6px;
-  }
-  .issue b { display: block; background: var(--bf-web-yellow); color: #1d2427; padding: 4px 12px; letter-spacing: .18em; }
-
-  /* Rack -------------------------------------------------------------------- */
-  .viewport { position: absolute; left: 0; right: 0; top: 268px; bottom: 0; overflow: hidden; }
-  .track {
-    position: absolute; left: 48px; top: 0; height: 100%;
-    display: grid; grid-auto-flow: column dense;
-    grid-template-rows: repeat(2, 1fr);
-    grid-auto-columns: 560px;
-    gap: 20px; padding-bottom: 54px;
-    transition: transform 900ms cubic-bezier(.3,.8,.3,1);
+  .masthead h1 em { font-style: normal; color: var(--red); }
+  .masthead .creed {
+    text-align: right; font-family: var(--bf-font-strong); font-size: 18px; line-height: 1.35;
+    letter-spacing: .12em; text-transform: uppercase; color: var(--ink-hard); opacity: .75; max-width: 360px;
   }
 
-  /* Page -------------------------------------------------------------------- */
-  .tile {
-    position: relative; overflow: hidden; text-align: left;
-    background: var(--c, var(--bf-web-yellow)); color: var(--ink, #1d2427);
-    padding: 0; display: flex; flex-direction: column;
-    clip-path: polygon(var(--bf-cut) 0, 100% 0, 100% calc(100% - var(--bf-cut)), calc(100% - var(--bf-cut)) 100%, 0 100%, 0 var(--bf-cut));
-    transition: transform 200ms ease, filter 200ms ease;
+  /* ---------- the page itself ---------- */
+  .page {
+    position: absolute; left: var(--margin); right: var(--margin); top: 250px; height: 598px;
+    display: grid; grid-template-columns: 812px 1fr 1fr; gap: 26px;
   }
-  /* newsprint dots, so a flat colour still reads as paper */
-  .tile::after {
-    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
-    background-image: radial-gradient(currentColor 1px, transparent 1.2px);
-    background-size: 7px 7px; mix-blend-mode: multiply; opacity: .07;
+  .col { display: flex; flex-direction: column; gap: 22px; min-width: 0; height: 100%; }
+
+  .story {
+    position: relative; text-align: left; display: flex; flex-direction: column; gap: 8px;
+    color: var(--ink-hard); min-width: 0; overflow: hidden;
+    transition: transform var(--bf-fast) var(--bf-ease), opacity var(--bf-med) var(--bf-ease);
+    opacity: 0; transform: translateY(10px);
   }
-  .tile:active, .tile.is-focus { transform: scale(.985); filter: brightness(1.06); }
-  /* entrance: each page rises and fades, staggered along the rack */
-  .tile { opacity: 0; transform: translateY(26px); }
-  .tile.is-in { opacity: 1; transform: translateY(0);
-    transition: opacity var(--bf-med) var(--bf-ease), transform var(--bf-med) var(--bf-ease); }
-  .s-2x1 { grid-column: span 2; }
-  .s-1x2 { grid-row: span 2; }
-  .s-2x2 { grid-column: span 2; grid-row: span 2; }
+  .story.is-in { opacity: 1; transform: none; }
+  .story:active { transform: scale(.99); }
+  .story::after {                      /* hairline between stacked stories */
+    content: ""; position: absolute; left: 0; right: 0; bottom: -11px; height: 1px; background: rgba(29,36,39,.28);
+  }
+  .col .story:last-child::after { display: none; }
 
   .folio {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 16px 26px 10px; border-bottom: 3px solid currentColor;
-    font-family: var(--bf-font-strong); font-size: 19px; letter-spacing: .2em; text-transform: uppercase;
+    display: flex; align-items: center; gap: 12px;
+    font-family: var(--bf-font-strong); font-size: 17px; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--ink-hard);
   }
-  .folio .page { opacity: .75; }
-  .folio .hits { display: inline-flex; align-items: center; gap: 8px; }
-  .folio .hits::before { content: ""; width: 12px; height: 12px; background: currentColor; border-radius: 50%; }
+  .folio .page-no { background: var(--ink-hard); color: var(--paper); padding: 3px 9px; }
+  .folio .reactions { opacity: .7; }
+  .folio .dots { flex: 1; height: 1px; background: rgba(29,36,39,.35); }
+  .folio .go { font-size: 21px; line-height: 1; letter-spacing: 0; opacity: .8; transform: translateX(0); transition: transform var(--bf-fast) var(--bf-ease); }
+  .rail .folio .go { font-size: 14px; }
+  /* it opens something: say so with the cursor and answer the press */
+  .story { cursor: pointer; transition: transform var(--bf-fast) var(--bf-ease), background-color var(--bf-fast) linear; }
+  .story:active { transform: scale(.988); }
+  .story:active .folio .go, .story.is-focus .folio .go { transform: translateX(4px); opacity: 1; }
+  .story.is-focus { outline: 3px solid var(--ink-hard); outline-offset: -3px; }
+  /* one gentle pulse on the lead after a few idle seconds, to teach the tap */
+  @keyframes lead-nudge { 0%, 100% { transform: none; } 45% { transform: scale(1.012); } }
+  .is-lead.nudge { animation: lead-nudge 1.15s var(--bf-ease) 3; }
 
-  .body { flex: 1; min-height: 0; padding: 16px 26px 0; display: flex; flex-direction: column; gap: 10px; }
-  .tile h3 {
+  .story h2 {
     font-family: var(--bf-font-display); font-weight: var(--bf-display-weight); text-transform: none;
-    font-size: 38px; line-height: 1.0; letter-spacing: -0.02em; margin: 0; overflow: hidden;
-    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5;
+    margin: 0; letter-spacing: -0.02em; line-height: .98; overflow: hidden;
   }
-  .s-2x1 h3 { font-size: 50px; -webkit-line-clamp: 3; }
-  .s-1x2 h3 { font-size: 52px; -webkit-line-clamp: 8; }
-  .s-2x2 h3 { font-size: 96px; line-height: .94; -webkit-line-clamp: 5; letter-spacing: -0.035em; }
+  .story p { margin: 0; font-size: 21px; line-height: 1.3; opacity: .85; }
 
-  .sub { display: none; font-size: 30px; line-height: 1.22; margin: 4px 0 0; font-family: var(--bf-font-strong); }
-  .s-2x2 .sub { display: block; }
-
-  .foot {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    padding: 10px 26px 16px; font-family: var(--bf-font-strong);
-    font-size: 19px; letter-spacing: .18em; text-transform: uppercase;
+  /* lead story */
+  .is-lead { grid-row: 1 / -1; gap: 14px; flex: 1 1 auto; min-height: 0; }
+  .is-lead h2 { font-size: 76px; letter-spacing: -0.03em; }
+  .is-lead .standfirst { font-family: var(--bf-font-strong); font-size: 27px; line-height: 1.22; opacity: .9; }
+  /* front pages always carry body copy; this is the story's real first paragraph */
+  .is-lead .excerpt { font-size: 23px; line-height: 1.36; max-width: 620px; opacity: .9; -webkit-line-clamp: 4; }
+  .is-lead .banner {
+    margin-top: auto; background: var(--red); color: #fff; padding: 12px 18px;
+    font-family: var(--bf-font-strong); font-size: 21px; letter-spacing: .14em; text-transform: uppercase;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
   }
-  .foot .kicker { background: currentColor; padding: 4px 10px; }
-  .foot .kicker span { color: var(--c, #fff); }
-  .foot .more { display: inline-flex; align-items: center; gap: 8px; }
-  .foot .more::after { content: "→"; font-size: 24px; }
+  .is-lead .banner .arrow { font-size: 26px; }
 
-  /* sticker */
+  /* the yellow starburst sticker, only on the lead */
   .sticker {
-    position: absolute; right: -46px; top: 74px; width: 190px; height: 190px;
-    display: grid; place-items: center; text-align: center; transform: rotate(9deg);
-    background: #1d2427; color: #fff; z-index: 2;
-    clip-path: polygon(50% 0%, 61% 12%, 75% 6%, 80% 20%, 95% 22%, 92% 37%, 100% 47%, 89% 58%, 96% 71%, 82% 76%, 80% 91%, 65% 87%, 55% 99%, 45% 87%, 30% 92%, 26% 77%, 12% 76%, 16% 61%, 3% 55%, 12% 42%, 2% 30%, 16% 24%, 14% 9%, 30% 12%, 39% 1%);
+    position: absolute; right: 2px; bottom: 78px; width: 150px; height: 150px;
+    display: grid; place-items: center; text-align: center; transform: rotate(-9deg);
+    background: var(--yellow); color: var(--ink-hard);
+    clip-path: polygon(50% 0%, 61% 12%, 76% 5%, 79% 21%, 95% 22%, 90% 37%, 100% 50%, 90% 63%, 95% 78%, 79% 79%, 76% 95%, 61% 88%, 50% 100%, 39% 88%, 24% 95%, 21% 79%, 5% 78%, 10% 63%, 0% 50%, 10% 37%, 5% 22%, 21% 21%, 24% 5%, 39% 12%);
+    font-family: var(--bf-font-strong); font-size: 22px; line-height: 1.05; letter-spacing: .04em; text-transform: uppercase;
   }
-  .sticker b { font-family: var(--bf-font-strong); font-size: 26px; line-height: .95; letter-spacing: .04em; display: block; }
-  .sticker i { font-style: normal; font-size: 44px; font-family: var(--bf-font-display); font-weight: var(--bf-display-weight); display: block; }
-  .s-2x2 .sticker { width: 250px; height: 250px; top: 96px; right: -52px; }
-  .s-2x2 .sticker i { font-size: 58px; }
+  .sticker b { display: block; font-size: 34px; letter-spacing: -.02em; }
 
-  /* Reader: a spread ------------------------------------------------------- */
-  .reader {
-    position: absolute; inset: 0; display: none; z-index: 30; background: var(--c); color: var(--ink);
-    opacity: 0; transform: translateY(34px) scale(.995);
+  /* secondary stories */
+  .col.mid .story h2 { font-size: 37px; }
+  /* teaser copy: ellipsis after N lines, the way a real front page does it */
+  .story .teaser, .story .excerpt {
+    display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden;
   }
-  .reader.is-open {
-    display: grid; grid-template-columns: 780px 1fr;
-    transition: opacity var(--bf-med) var(--bf-ease), transform var(--bf-med) var(--bf-ease);
-    opacity: 1; transform: translateY(0) scale(1);
+  .col.mid .story .teaser { font-family: var(--bf-font-strong); font-size: 19px; line-height: 1.26; opacity: .8; -webkit-line-clamp: 2; }
+  .col.right .story .teaser { font-family: var(--bf-font-strong); font-size: 17px; line-height: 1.26; opacity: .8; -webkit-line-clamp: 2; }
+  .col.right .story h2 { font-size: 29px; }
+  .col.right .story p { font-size: 19px; }
+
+  /* ---------- bottom rail ---------- */
+  .rail {
+    position: absolute; left: var(--margin); right: var(--margin); top: 872px; height: 134px;
+    display: grid; grid-template-columns: repeat(7, 1fr); gap: 0;
+    border-top: 4px solid var(--rule); border-bottom: 2px solid var(--rule);
   }
-  .r-art { position: relative; background: #e9e2d3; overflow: hidden; }
+  .rail .story { padding: 9px 12px 8px; gap: 5px; justify-content: flex-start; }
+  .rail .story::after { display: none; }
+  .rail .story + .story { border-left: 1px solid rgba(29,36,39,.28); }
+  .rail .story h2 { font-size: 16px; line-height: 1.07; letter-spacing: -0.01em; }
+  .rail .folio { font-size: 11.5px; letter-spacing: .1em; gap: 6px; }
+
+  /* ---------- footer ---------- */
+  .foot {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 58px; background: var(--ink-hard); color: var(--paper);
+    display: flex; align-items: center; justify-content: space-between; padding: 0 var(--margin);
+    font-family: var(--bf-font-strong); font-size: 17px; letter-spacing: .18em; text-transform: uppercase;
+  }
+  .foot .foot-hint { font-size: 19px; font-weight: 800; letter-spacing: .14em; }
+  .foot-hint { display: flex; align-items: center; gap: 12px; }
+  .foot .tapdot { position: relative; width: 24px; height: 24px; border: 2px solid var(--paper); border-radius: 50%; flex: none; }
+  .foot .tapdot::before { content: ""; position: absolute; inset: -7px; border: 2px solid rgba(247,243,238,.45); border-radius: 50%; }
+  .foot .tapdot::after { content: ""; position: absolute; inset: 7px; background: var(--paper); border-radius: 50%; }
+  .foot .barcode { display: flex; gap: 3px; align-items: flex-end; height: 26px; }
+  .foot .barcode i { display: block; width: 3px; background: var(--paper); height: 100%; opacity: .9; }
+  .foot .barcode i:nth-child(2n) { width: 2px; height: 70%; }
+  .foot .barcode i:nth-child(3n) { width: 4px; height: 88%; }
+
+  /* ---------- reader (unchanged behaviour, newspaper skin) ---------- */
+  .reader { position: absolute; inset: 0; display: none; z-index: 30; background: var(--c); color: var(--ink); }
+  .reader.is-open { display: grid; grid-template-columns: 760px 1fr; }
+  .reader { opacity: 0; transform: translateY(18px); transition: opacity var(--bf-med) var(--bf-ease), transform var(--bf-med) var(--bf-ease); }
+  .reader.is-open { opacity: 1; transform: none; }
+  .r-art { position: relative; background: #e9e2d3; }
   .r-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .r-art .caption {
-    position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 28px;
-    background: #1d2427; color: #fff; font-size: 22px; line-height: 1.3;
-    font-family: var(--bf-font-strong); letter-spacing: .04em;
-  }
-  .r-body {
-    padding: 120px 120px 90px 80px; overflow-y: auto; scrollbar-width: none;
-    display: flex; flex-direction: column; gap: 22px;
-  }
+  .r-art .caption { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 20px; font-size: 18px;
+                    background: rgba(0,0,0,.55); color: #fff; }
+  .r-body { padding: 130px 110px 60px 80px; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; gap: 24px; }
   .r-body::-webkit-scrollbar { display: none; }
-  .r-flag {
-    align-self: flex-start; display: flex; align-items: center; gap: 14px;
-    font-family: var(--bf-font-strong); font-size: 22px; letter-spacing: .2em; text-transform: uppercase;
-    border-bottom: 4px solid currentColor; padding-bottom: 8px; width: 100%;
-  }
-  .r-flag .page { margin-left: auto; opacity: .7; }
-  .r-body h2 { font-family: var(--bf-font-display); font-weight: var(--bf-display-weight);
-               font-size: 92px; text-transform: none; line-height: .95; letter-spacing: -0.03em; margin: 0; }
-  .r-body .standfirst { font-size: 38px; line-height: 1.2; font-family: var(--bf-font-strong); margin: 0; }
-  .r-body .text p { font-size: 31px; line-height: 1.45; margin: 0 0 20px; }
+  .r-flag { display: flex; justify-content: space-between; font-family: var(--bf-font-strong); font-size: 18px;
+            letter-spacing: .18em; text-transform: uppercase; }
+  .r-body h2 { font-size: 74px; text-transform: none; line-height: 1.0; letter-spacing: -0.02em; margin: 0; }
+  .r-body .standfirst { font-size: 32px; line-height: 1.22; font-family: var(--bf-font-strong); margin: 0; }
+  .r-body .note { font-size: 20px; opacity: .75; margin: 0; font-style: italic; }
+  .r-body .text p { font-size: 29px; line-height: 1.44; margin: 0 0 20px; }
   .r-body .text p:first-child::first-letter {
     float: left; font-family: var(--bf-font-display); font-weight: var(--bf-display-weight);
-    font-size: 132px; line-height: .78; padding: 8px 14px 0 0;
+    font-size: 96px; line-height: .78; padding: 6px 10px 0 0;
   }
-  .related {
-    font-family: var(--bf-font-strong); font-size: 24px; letter-spacing: .06em; text-transform: uppercase;
-    padding: 16px 20px; border: 4px solid currentColor; align-self: stretch;
-  }
-  .related b { display: block; letter-spacing: .22em; margin-bottom: 6px; opacity: .75; }
-  .comments { display: flex; flex-direction: column; gap: 16px; margin-top: 6px; }
-  .comments h4 {
-    margin: 0; font-family: var(--bf-font-strong); font-size: 24px; letter-spacing: .22em;
-    text-transform: uppercase; display: flex; align-items: center; gap: 16px;
-  }
-  .comments h4::after { content: ""; flex: 1; height: 3px; background: currentColor; opacity: .5; }
-  .cm {
-    background: #fff; color: #1d2427; padding: 18px 26px 18px 30px; font-size: 28px; line-height: 1.32;
-    position: relative;
-    clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
-  }
-  .cm::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 8px; background: #1d2427; }
-  .cm.sub { margin-left: 64px; font-size: 26px; background: rgba(255,255,255,.72); }
-  .cm b { display: block; font-family: var(--bf-font-strong); font-size: 21px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 6px; color: #58626a; }
-  .cm.anon b { font-style: italic; text-transform: none; letter-spacing: .02em; }
-
-  .closebtn {
-    position: absolute; right: 48px; bottom: 40px; z-index: 40; min-height: var(--bf-touch); padding: 0 44px;
-    font-family: var(--bf-font-strong); font-size: 28px; letter-spacing: .1em; text-transform: uppercase;
-    background: #1d2427; color: #fff;
-    clip-path: polygon(var(--bf-cut) 0, 100% 0, 100% calc(100% - var(--bf-cut)), calc(100% - var(--bf-cut)) 100%, 0 100%, 0 var(--bf-cut));
-  }
-  .note { font-size: 24px; opacity: .7; }
-
-  .progress { position: absolute; left: 48px; right: 48px; bottom: 14px; height: 8px; background: rgba(29,36,39,.18); }
-  .progress i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--bf-web-red); width: 20%; transition: left 400ms ease; }
+  .related { font-family: var(--bf-font-strong); font-size: 22px; letter-spacing: .06em; text-transform: uppercase;
+             padding: 14px 18px; background: rgba(0,0,0,.14); align-self: flex-start; display: flex; gap: 12px; }
+  .comments { display: flex; flex-direction: column; gap: 14px; margin-top: 6px; }
+  .comments h4 { margin: 0; font-family: var(--bf-font-strong); font-size: 20px; letter-spacing: .2em; text-transform: uppercase; }
+  .cm { background: #fff; color: var(--ink-hard); padding: 16px 22px; font-size: 25px; line-height: 1.35; position: relative; }
+  .cm b { display: block; font-family: var(--bf-font-strong); font-size: 17px; letter-spacing: .12em;
+          text-transform: uppercase; margin-bottom: 6px; opacity: .7; }
+  .cm.sub { margin-left: 48px; background: rgba(255,255,255,.82); }
+  .cm.anon b { opacity: .45; }
+  .closebtn { position: absolute; right: 48px; bottom: 36px; z-index: 40; min-height: var(--bf-touch); padding: 0 40px;
+              font-family: var(--bf-font-strong); font-size: 24px; letter-spacing: .12em; text-transform: uppercase;
+              background: var(--ink-hard); color: var(--paper);
+              clip-path: polygon(var(--bf-cut) 0, 100% 0, 100% calc(100% - var(--bf-cut)), calc(100% - var(--bf-cut)) 100%, 0 100%, 0 var(--bf-cut)); }
 </style>
 </head>
 <body>
@@ -183,17 +208,30 @@
     </div>
   </header>
 
-  <div class="masthead">
-    <div class="rule"></div>
-    <div class="mast-row">
-      <h1 data-i18n="bento.title">Het <em>Gerucht</em></h1>
-      <div class="issue"><span data-i18n="bento.issue">December 2026</span><b data-i18n="bento.free">Gratis</b></div>
-    </div>
-    <div class="rule thin"></div>
+  <div class="strip">
+    <span id="strip-date"></span>
+    <span class="mid" data-i18n="bento.creed">Schokkend nieuws uit de collectie</span>
+    <span data-i18n="bento.free">Gratis</span>
   </div>
 
-  <div class="viewport" id="viewport"><div class="track" id="track"></div></div>
-  <div class="progress"><i id="prog"></i></div>
+  <div class="masthead">
+    <h1 id="masthead">Het <em>Gerucht</em></h1>
+    <div class="creed" data-i18n="bento.creed2">Het roddelblad van het Bonnefanten<br>Maastricht · sinds altijd</div>
+  </div>
+
+  <div class="page">
+    <div class="col lead-col" id="lead-col"></div>
+    <div class="col mid" id="mid-col"></div>
+    <div class="col right" id="right-col"></div>
+  </div>
+
+  <div class="rail" id="rail"></div>
+
+  <div class="foot">
+    <span id="foot-left">Het Gerucht</span>
+    <span class="foot-hint"><span class="tapdot" aria-hidden="true"></span><span data-i18n="bento.tapforstory">Tik op een bericht voor het hele verhaal</span></span>
+    <span class="barcode" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+  </div>
 
   <section class="reader" id="reader" aria-live="polite">
     <div class="r-art">
@@ -209,44 +247,61 @@
 <script src="../shared/i18n.js"></script>
 <script src="../shared/kiosk.js"></script>
 <script>
-  let items = [];
-  const track = document.getElementById("track");
-  const reader = document.getElementById("reader");
-  const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
-  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
+(function () {
   const D = () => BF.i18n.dict;
-  const pageNo = (i) => String(4 + i * 2).padStart(2, "0");
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const pageNo = (i) => String(i + 2).padStart(2, "0");
 
-  /* If the English text is not delivered yet, fall back to Dutch and say so. */
+  const reader = document.getElementById("reader");
+  let items = [];
+  let order = [];          // display order, set after load
+
+  /* The museum still has to deliver the English texts; the file carries
+     "(translation to come)" markers until then. Treat those as untranslated
+     so the page shows the real Dutch headline with a note, never filler. */
+  function isPlaceholder(v) {
+    if (!v || typeof v !== "string") return true;
+    const t = v.trim();
+    return /^\(.*\)$/.test(t) || t === (D()["bento.placeholder"] || "\u0000");
+  }
+
   function copyOf(it) {
-    const en = it.en, nl = it.nl;
-    if (BF.i18n.lang === "en" && en && en.body && en.body.length) return { c: en, translated: true };
-    return { c: nl, translated: BF.i18n.lang === "nl" };
+    const lang = BF.i18n.lang;
+    const nl = it.nl || {};
+    const en = it.en || {};
+    const translated = lang === "en" && !isPlaceholder(en.title);
+    return { c: translated ? Object.assign({}, nl, en) : nl, translated };
+  }
+
+  function storyHTML(it, i, cls) {
+    const { c } = copyOf(it);
+    const reactions = (c.comments || []).length;
+    return `<button class="story ${cls}" data-id="${it.id}" data-i="${i}" aria-haspopup="dialog">
+      <span class="folio"><span class="page-no">${esc(D()["bento.page"])} ${pageNo(i)}</span>
+        <span class="reactions">${reactions} ${esc(D()["bento.reactions"])}</span>
+        <span class="dots"></span><span class="go" aria-hidden="true">&#8594;</span></span>
+      <h2>${esc(c.title)}</h2>
+      ${cls === "is-lead" && c.subtitle ? `<p class="standfirst">${esc(c.subtitle)}</p>` : ""}
+      ${cls === "is-lead" && (c.body || [])[0] ? `<p class="excerpt">${esc(c.body[0])}</p>` : ""}
+      ${(cls === "is-mid" || cls === "is-side") && c.subtitle ? `<p class="teaser">${esc(c.subtitle)}</p>` : ""}
+      ${cls === "is-lead" ? `<span class="sticker"><span><b>${reactions}</b>${esc(D()["bento.reactions"])}</span></span>` : ""}
+      ${cls === "is-lead" ? `<span class="banner"><span>${esc(D()["bento.readmore"])}</span><span class="arrow">&#8594;</span></span>` : ""}
+    </button>`;
   }
 
   function paint() {
-    track.innerHTML = "";
-    items.forEach((it, i) => {
-      const { c } = copyOf(it);
-      const n = (it.nl.comments || []).length;
-      const b = el("button", "tile s-" + it.size);
-      b.style.setProperty("--c", `var(${it.bg})`);
-      b.style.setProperty("--ink", it.ink);
-      b.dataset.id = it.id;
-      b.innerHTML = `
-        <div class="folio"><span class="page">${esc(D()["bento.page"])} ${pageNo(i)}</span><span class="hits">${n}</span></div>
-        <div class="body"><h3>${esc(c.title)}</h3>${c.subtitle ? `<p class="sub">${esc(c.subtitle)}</p>` : ""}</div>
-        <div class="foot">
-          ${c.kicker ? `<span class="kicker"><span>${esc(c.kicker)}</span></span>` : `<span></span>`}
-          <span class="more">${esc(D()["bento.readmore"])}</span>
-        </div>
-        ${it.size === "2x2" || it.size === "2x1" ? `<div class="sticker"><div><b>${esc(D()["bento.reactions"])}</b><i>${n}</i></div></div>` : ""}`;
-      b.addEventListener("click", () => openItem(it, i));
-      track.appendChild(b);
-      /* stagger by column so the rack fills left to right */
-      const col = Math.round(b.offsetLeft / 580);
-      b.style.transitionDelay = Math.min(col * 55, 500) + "ms";
-      requestAnimationFrame(() => requestAnimationFrame(() => b.classList.add("is-in")));
+    const lead = order[0];
+    document.getElementById("lead-col").innerHTML = storyHTML(lead, 0, "is-lead");
+    document.getElementById("mid-col").innerHTML = order.slice(1, 3).map((it, k) => storyHTML(it, k + 1, "is-mid")).join("");
+    document.getElementById("right-col").innerHTML = order.slice(3, 6).map((it, k) => storyHTML(it, k + 3, "is-side")).join("");
+    document.getElementById("rail").innerHTML = order.slice(6).map((it, k) => storyHTML(it, k + 6, "is-rail")).join("");
+
+    document.querySelectorAll(".story").forEach((el, k) => {
+      el.addEventListener("click", () => {
+        const it = order.find((x) => x.id === el.dataset.id);
+        if (it) openItem(it, Number(el.dataset.i));
+      });
+      setTimeout(() => el.classList.add("is-in"), 40 + k * 26);
     });
   }
 
@@ -273,74 +328,76 @@
     BF.kiosk.wake();
   }
 
-  function closeReader() { reader.classList.remove("is-open"); }
+  function closeReader() { reader.classList.remove("is-open"); reader.dataset.item = ""; }
 
-  /* Horizontal paging: the rack is wider than the screen. Drag/swipe or use auto mode. */
-  let offset = 0, maxOffset = 0;
-  function measure() {
-    const vw = 1920 - 96;
-    maxOffset = Math.max(0, track.scrollWidth - vw);
-    const prog = document.getElementById("prog");
-    const frac = maxOffset ? offset / maxOffset : 0;
-    prog.style.width = Math.max(10, (vw / (track.scrollWidth || 1)) * 100) + "%";
-    prog.style.left = (frac * (100 - parseFloat(prog.style.width))) + "%";
-  }
-  function setOffset(o) {
-    offset = Math.max(0, Math.min(maxOffset, o));
-    track.style.transform = `translateX(${-offset}px)`;
-    measure();
-  }
-  (function drag() {
-    const vp = document.getElementById("viewport");
-    let down = false, sx = 0, so = 0, moved = 0;
-    vp.addEventListener("pointerdown", (e) => { down = true; sx = e.clientX; so = offset; moved = 0; track.style.transition = "none"; });
-    window.addEventListener("pointermove", (e) => { if (!down) return; const k = BF.stage.scale; const dx = (e.clientX - sx) / k; moved = Math.max(moved, Math.abs(dx)); setOffset(so - dx); });
-    window.addEventListener("pointerup", () => { down = false; track.style.transition = ""; });
-    vp.addEventListener("click", (e) => { if (moved > 12) { e.stopPropagation(); e.preventDefault(); } }, true);
-  })();
-
-  /* Auto mode: nobody touched it for a while, so walk the rack and open stories by themselves. */
-  let autoTimer = null, ai = 0;
+  /* Idle mode: walk the front page, no scrolling. */
+  let ai = 0, t1 = null, t2 = null;
+  function stopAuto() { clearTimeout(t1); clearTimeout(t2); document.querySelectorAll(".story.is-focus").forEach((x) => x.classList.remove("is-focus")); }
   function startAuto() {
-    closeReader(); stopAuto(); ai = 0;
-    const tiles = () => [...track.querySelectorAll(".tile")];
+    closeReader();
     const step = () => {
-      const t = tiles(); if (!t.length) return;
-      const tile = t[ai % t.length];
-      t.forEach((x) => x.classList.remove("is-focus"));
-      tile.classList.add("is-focus");
-      setOffset(tile.offsetLeft - 48);
-      const it = items.find((x) => x.id === tile.dataset.id);
-      autoTimer = setTimeout(() => {
-        if (it) openItem(it, items.indexOf(it));
-        autoTimer = setTimeout(() => { closeReader(); ai++; autoTimer = setTimeout(step, 700); }, 9000);
+      const els = [...document.querySelectorAll(".story")];
+      if (!els.length) return;
+      els.forEach((x) => x.classList.remove("is-focus"));
+      const el = els[ai % els.length];
+      el.classList.add("is-focus");
+      const it = order.find((x) => x.id === el.dataset.id);
+      t1 = setTimeout(() => {
+        if (it) openItem(it, Number(el.dataset.i));
+        t2 = setTimeout(() => { closeReader(); ai++; t1 = setTimeout(step, 700); }, 9000);
       }, 2600);
     };
     step();
   }
-  function stopAuto() { clearTimeout(autoTimer); autoTimer = null; track.querySelectorAll(".tile.is-focus").forEach((x) => x.classList.remove("is-focus")); }
 
   document.getElementById("close").addEventListener("click", closeReader);
+
+  /* Masthead + strip: real date, so it never says something untrue. */
+  const now = new Date();
+  const locale = () => (BF.i18n.lang === "en" ? "en-GB" : "nl-NL");
+  function stampDate() {
+    const d = now.toLocaleDateString(locale(), { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    document.getElementById("strip-date").textContent = d;
+  }
 
   Promise.all([
     BF.i18n.init({ src: "../content/ui.json" }),
     fetch("../content/bento.json").then((r) => r.json())
   ]).then(([, data]) => {
     items = data.items;
-    paint(); setTimeout(() => { measure(); setOffset(0); }, 50);
+    /* Display order: keep the museum's own sequence, but make the shortest,
+       punchiest headline the lead. Sizes come from content/bento.json. */
+    order = items.slice().sort((a, b) => (b.size === "2x2") - (a.size === "2x2"));
+    stampDate();
+    paint();
     BF.kiosk.start();
-    /* Switching language must work at any moment, including mid-article. */
+
+    /* Affordance: a still page looks dead, so after 8 quiet seconds the lead
+       pulses three times. Any touch cancels it for good. */
+    let nudgeTimer = setTimeout(() => {
+      const lead = document.querySelector(".is-lead");
+      if (lead) lead.classList.add("nudge");
+    }, 8000);
+    const stopNudge = () => {
+      clearTimeout(nudgeTimer);
+      document.querySelectorAll(".is-lead.nudge").forEach((el) => el.classList.remove("nudge"));
+    };
+    ["pointerdown", "touchstart", "keydown"].forEach((ev) => document.addEventListener(ev, stopNudge, { passive: true, once: true }));
+    document.addEventListener("animationend", (e) => {
+      if (e.target.classList && e.target.classList.contains("is-lead")) e.target.classList.remove("nudge");
+    });
     document.addEventListener("bf:lang", () => {
-      paint(); setTimeout(measure, 50);
-      if (reader.classList.contains("is-open")) {
-        const open = reader.dataset.item;
-        const it = items.find((x) => x.id === open);
-        if (it) openItem(it, items.indexOf(it));
+      stampDate();
+      paint();
+      if (reader.classList.contains("is-open") && reader.dataset.item) {
+        const it = order.find((x) => x.id === reader.dataset.item);
+        if (it) openItem(it, Number(document.querySelector(`[data-id="${it.id}"]`).dataset.i));
       }
     });
     document.addEventListener("bf:idle", startAuto);
-    document.addEventListener("bf:active", () => { stopAuto(); });
+    document.addEventListener("bf:active", stopAuto);
   });
+})();
 </script>
 </body>
 </html>

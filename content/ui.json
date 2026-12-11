@@ -46,7 +46,10 @@
   "bento.page": "Pag.",
   "bento.reactions": "Reacties",
   "bento.issue": "December 2026",
-  "bento.free": "Gratis"
+  "bento.free": "Gratis",
+  "bento.creed": "Schokkend nieuws uit de collectie",
+  "bento.creed2": "Het roddelblad van het Bonnefanten<br>Maastricht",
+  "bento.tapforstory": "Tik op een bericht voor het hele verhaal"
  },
  "en": {
   "hub.kicker": "Bonnefanten · exhibition",
@@ -95,6 +98,9 @@
   "bento.page": "P.",
   "bento.reactions": "Reactions",
   "bento.issue": "December 2026",
-  "bento.free": "Free"
+  "bento.free": "Free",
+  "bento.creed": "Shocking news from the collection",
+  "bento.creed2": "The Bonnefanten's gossip sheet<br>Maastricht",
+  "bento.tapforstory": "Tap a story for the whole thing"
  }
 }

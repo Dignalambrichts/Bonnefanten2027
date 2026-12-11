@@ -1,4 +1,4 @@
-# Bonnefanten · interactive installations, base build v0.2
+# Bonnefanten · interactive installations, base build v0.5
 
 Three local-first installations for the exhibition opening **11 March 2027**.
 Plain HTML, CSS and JS. No framework, no build step, no CDN, no internet.
@@ -9,6 +9,38 @@ python3 -m http.server 8080      # then open http://localhost:8080
 ```
 
 Serve it over HTTP (not file://), the screens load their content from `content/*.json`.
+
+## v0.5 · Tap affordance on Het Gerucht (2026-12-11)
+
+A front page looks like print, so nothing on it reads as tappable. Four cues now
+say otherwise, all in the newspaper's own language:
+
+- a small arrow at the end of every story's folio line, which slides 4 px on press
+- a touch-ripple glyph in the footer next to "Tik op een bericht voor het hele verhaal"
+- press feedback: the block scales to .988 while held, and the cursor is a pointer
+- after 8 quiet seconds the lead story pulses three times (transform only), and
+  the first touch cancels it for good, so it teaches once and then stays still
+
+`aria-haspopup="dialog"` is on every story for screen readers.
+
+## v0.4 · Het Gerucht as a front page (2026-12-11)
+
+The bento no longer scrolls sideways. All 13 stories sit on one 1920x1080
+tabloid front page, in the structure of a real newspaper: date strip, masthead,
+lead story with body copy and a starburst sticker, two columns of secondary
+stories with teaser text, a bottom rail of seven teasers, and a dark footer bar
+with a barcode. Tapping any block opens the full story.
+
+Why: on the panel, horizontal drag was unreliable and Digna asked for
+everything visible at once. Nothing on this screen scrolls now.
+
+Editorial notes:
+- English fields in content/bento.json still hold "(translation to come)".
+  The page treats those as untranslated and shows the Dutch headline plus a
+  note, so no filler text ever reaches a visitor.
+- Commenters without a username still read "anoniem" rather than invented names.
+- Headlines are sized so every one fits whole; teaser copy ends with an ellipsis,
+  the way a front page does.
 
 ## The screens it is built for (measured, not guessed)
 
