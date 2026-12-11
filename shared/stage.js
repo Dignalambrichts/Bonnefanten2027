@@ -6,6 +6,8 @@
   const stage = document.getElementById("stage");
   const q = new URLSearchParams(location.search);
   if (q.has("grid")) document.body.classList.add("show-grid");
+  /* ?motion=off kills every transition, for troubleshooting on the panel. */
+  if (q.get("motion") === "off") document.documentElement.setAttribute("data-motion", "off");
   let tag = null;
   if (q.has("debug")) {
     tag = document.createElement("div");

@@ -6,80 +6,171 @@
 <title>Bonnefanten · Het Gerucht</title>
 <link rel="stylesheet" href="../shared/base.css">
 <style>
-  /* Stage 1920x1080. Header strip 150px, grid below. 4 columns x 3 rows of 1:1 cells,
-     with 2x1, 1x2 and 2x2 blocks. 13 stories fill it with room to scroll sideways. */
-  .head {
-    position: absolute; left: 48px; right: 48px; top: 100px; height: 96px;
-    display: flex; align-items: flex-end; justify-content: space-between;
-  }
-  .head h1 { font-size: 92px; color: var(--bf-accent); line-height: .9; }
-  .head p  { margin: 0; font-size: 28px; color: var(--bf-ink-dim); padding-bottom: 8px; }
+  /* Stage 1920x1080. Masthead strip, then a sideways-scrolling rack of pages.
+     Each page is dressed like a gossip weekly: folio bar, screaming headline,
+     reaction count, sticker. 2 rows of pages, so headlines stay full size. */
 
-  .viewport { position: absolute; left: 0; right: 0; top: 226px; bottom: 0; overflow: hidden; }
+  /* Masthead ---------------------------------------------------------------- */
+  .masthead { position: absolute; left: 48px; right: 48px; top: 96px; }
+  .masthead .rule { height: 6px; background: var(--bf-ink); }
+  .masthead .rule.thin { height: 3px; margin-top: 4px; }
+  .mast-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; padding: 10px 0 12px; }
+  .masthead h1 {
+    font-family: var(--bf-font-display); font-weight: var(--bf-display-weight);
+    font-size: 104px; line-height: .82; letter-spacing: -0.03em; color: var(--bf-ink); margin: 0;
+  }
+  .masthead h1 em { font-style: normal; color: var(--bf-web-red); }
+  .issue {
+    font-family: var(--bf-font-strong); font-size: 22px; letter-spacing: .22em; text-transform: uppercase;
+    color: var(--bf-ink); text-align: right; line-height: 1.5; padding-bottom: 6px;
+  }
+  .issue b { display: block; background: var(--bf-web-yellow); color: #1d2427; padding: 4px 12px; letter-spacing: .18em; }
+
+  /* Rack -------------------------------------------------------------------- */
+  .viewport { position: absolute; left: 0; right: 0; top: 268px; bottom: 0; overflow: hidden; }
   .track {
     position: absolute; left: 48px; top: 0; height: 100%;
     display: grid; grid-auto-flow: column dense;
     grid-template-rows: repeat(2, 1fr);
     grid-auto-columns: 560px;
-    gap: 18px; padding-bottom: 56px;
+    gap: 20px; padding-bottom: 54px;
     transition: transform 900ms cubic-bezier(.3,.8,.3,1);
   }
 
+  /* Page -------------------------------------------------------------------- */
   .tile {
     position: relative; overflow: hidden; text-align: left;
     background: var(--c, var(--bf-web-yellow)); color: var(--ink, #1d2427);
-    padding: 28px 32px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    padding: 0; display: flex; flex-direction: column;
     clip-path: polygon(var(--bf-cut) 0, 100% 0, 100% calc(100% - var(--bf-cut)), calc(100% - var(--bf-cut)) 100%, 0 100%, 0 var(--bf-cut));
     transition: transform 200ms ease, filter 200ms ease;
   }
-  .tile:active, .tile.is-focus { transform: scale(.985); filter: brightness(1.08); }
+  /* newsprint dots, so a flat colour still reads as paper */
+  .tile::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+    background-image: radial-gradient(currentColor 1px, transparent 1.2px);
+    background-size: 7px 7px; mix-blend-mode: multiply; opacity: .07;
+  }
+  .tile:active, .tile.is-focus { transform: scale(.985); filter: brightness(1.06); }
+  /* entrance: each page rises and fades, staggered along the rack */
+  .tile { opacity: 0; transform: translateY(26px); }
+  .tile.is-in { opacity: 1; transform: translateY(0);
+    transition: opacity var(--bf-med) var(--bf-ease), transform var(--bf-med) var(--bf-ease); }
   .s-2x1 { grid-column: span 2; }
   .s-1x2 { grid-row: span 2; }
   .s-2x2 { grid-column: span 2; grid-row: span 2; }
 
-  .kicker {
-    align-self: flex-start; font-family: var(--bf-font-strong); font-size: 20px; letter-spacing: .14em;
-    text-transform: uppercase; padding: 6px 14px; background: #1d2427; color: #fff;
+  .folio {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 26px 10px; border-bottom: 3px solid currentColor;
+    font-family: var(--bf-font-strong); font-size: 19px; letter-spacing: .2em; text-transform: uppercase;
   }
-  .tile h3 { font-family: var(--bf-font-display); font-weight: var(--bf-display-weight); text-transform: none;
-             font-size: 40px; line-height: 1.04; letter-spacing: -0.012em; }
-  .s-2x1 h3 { font-size: 54px; }
-  .s-1x2 h3 { font-size: 52px; }
-  .s-2x2 h3 { font-size: 92px; line-height: .98; }
-  .tile .sub { display: none; font-size: 32px; line-height: 1.25; margin: 14px 0 0; opacity: .9; }
-  .s-2x2 .sub { display: block; }
-  .meta { display: flex; align-items: center; justify-content: space-between; font-size: 20px; letter-spacing: .1em;
-          text-transform: uppercase; font-family: var(--bf-font-strong); opacity: .8; }
-  .tile .thumb { position: absolute; right: -10px; top: -10px; width: 36%; aspect-ratio: 1; opacity: .0; }
+  .folio .page { opacity: .75; }
+  .folio .hits { display: inline-flex; align-items: center; gap: 8px; }
+  .folio .hits::before { content: ""; width: 12px; height: 12px; background: currentColor; border-radius: 50%; }
 
-  /* Reader */
-  .reader { position: absolute; inset: 0; display: none; z-index: 30; background: var(--c); color: var(--ink); }
-  .reader.is-open { display: grid; grid-template-columns: 760px 1fr; }
-  .r-art { position: relative; background: #e9e2d3; }
+  .body { flex: 1; min-height: 0; padding: 16px 26px 0; display: flex; flex-direction: column; gap: 10px; }
+  .tile h3 {
+    font-family: var(--bf-font-display); font-weight: var(--bf-display-weight); text-transform: none;
+    font-size: 38px; line-height: 1.0; letter-spacing: -0.02em; margin: 0; overflow: hidden;
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5;
+  }
+  .s-2x1 h3 { font-size: 50px; -webkit-line-clamp: 3; }
+  .s-1x2 h3 { font-size: 52px; -webkit-line-clamp: 8; }
+  .s-2x2 h3 { font-size: 96px; line-height: .94; -webkit-line-clamp: 5; letter-spacing: -0.035em; }
+
+  .sub { display: none; font-size: 30px; line-height: 1.22; margin: 4px 0 0; font-family: var(--bf-font-strong); }
+  .s-2x2 .sub { display: block; }
+
+  .foot {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 26px 16px; font-family: var(--bf-font-strong);
+    font-size: 19px; letter-spacing: .18em; text-transform: uppercase;
+  }
+  .foot .kicker { background: currentColor; padding: 4px 10px; }
+  .foot .kicker span { color: var(--c, #fff); }
+  .foot .more { display: inline-flex; align-items: center; gap: 8px; }
+  .foot .more::after { content: "→"; font-size: 24px; }
+
+  /* sticker */
+  .sticker {
+    position: absolute; right: -46px; top: 74px; width: 190px; height: 190px;
+    display: grid; place-items: center; text-align: center; transform: rotate(9deg);
+    background: #1d2427; color: #fff; z-index: 2;
+    clip-path: polygon(50% 0%, 61% 12%, 75% 6%, 80% 20%, 95% 22%, 92% 37%, 100% 47%, 89% 58%, 96% 71%, 82% 76%, 80% 91%, 65% 87%, 55% 99%, 45% 87%, 30% 92%, 26% 77%, 12% 76%, 16% 61%, 3% 55%, 12% 42%, 2% 30%, 16% 24%, 14% 9%, 30% 12%, 39% 1%);
+  }
+  .sticker b { font-family: var(--bf-font-strong); font-size: 26px; line-height: .95; letter-spacing: .04em; display: block; }
+  .sticker i { font-style: normal; font-size: 44px; font-family: var(--bf-font-display); font-weight: var(--bf-display-weight); display: block; }
+  .s-2x2 .sticker { width: 250px; height: 250px; top: 96px; right: -52px; }
+  .s-2x2 .sticker i { font-size: 58px; }
+
+  /* Reader: a spread ------------------------------------------------------- */
+  .reader {
+    position: absolute; inset: 0; display: none; z-index: 30; background: var(--c); color: var(--ink);
+    opacity: 0; transform: translateY(34px) scale(.995);
+  }
+  .reader.is-open {
+    display: grid; grid-template-columns: 780px 1fr;
+    transition: opacity var(--bf-med) var(--bf-ease), transform var(--bf-med) var(--bf-ease);
+    opacity: 1; transform: translateY(0) scale(1);
+  }
+  .r-art { position: relative; background: #e9e2d3; overflow: hidden; }
   .r-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .r-body { padding: 130px 110px 60px 80px; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; gap: 24px; }
+  .r-art .caption {
+    position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 28px;
+    background: #1d2427; color: #fff; font-size: 22px; line-height: 1.3;
+    font-family: var(--bf-font-strong); letter-spacing: .04em;
+  }
+  .r-body {
+    padding: 120px 120px 90px 80px; overflow-y: auto; scrollbar-width: none;
+    display: flex; flex-direction: column; gap: 22px;
+  }
   .r-body::-webkit-scrollbar { display: none; }
-  .r-body h2 { font-size: 78px; text-transform: none; line-height: 1.0; letter-spacing: -0.015em; }
-  .r-body .sub { font-size: 38px; line-height: 1.2; font-family: var(--bf-font-strong); margin: 0; }
-  .r-body .text p { font-size: 32px; line-height: 1.42; margin: 0 0 22px; }
-  .related { font-family: var(--bf-font-strong); font-size: 26px; letter-spacing: .06em; text-transform: uppercase;
-             padding: 14px 20px; background: rgba(0,0,0,.14); align-self: flex-start; }
-  .comments { display: flex; flex-direction: column; gap: 16px; margin-top: 8px; }
-  .comments h4 { margin: 0; font-family: var(--bf-font-strong); font-size: 24px; letter-spacing: .18em; text-transform: uppercase; }
-  .cm { background: #fff; color: #1d2427; padding: 18px 24px; font-size: 28px; line-height: 1.3;
-        clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px); }
-  .cm.sub { margin-left: 56px; font-family: var(--bf-font-body); font-size: 26px; }
-  .cm b { display: block; font-family: var(--bf-font-strong); font-size: 22px; letter-spacing: .06em; margin-bottom: 4px; color: #58626a; }
-  .cm.anon b { font-style: italic; }
-  .closebtn { position: absolute; right: 48px; top: 36px; z-index: 40; min-height: var(--bf-touch); padding: 0 40px;
-              font-family: var(--bf-font-strong); font-size: 28px; letter-spacing: .1em; text-transform: uppercase;
-              background: #1d2427; color: #fff;
-              clip-path: polygon(var(--bf-cut) 0, 100% 0, 100% calc(100% - var(--bf-cut)), calc(100% - var(--bf-cut)) 100%, 0 100%, 0 var(--bf-cut)); }
+  .r-flag {
+    align-self: flex-start; display: flex; align-items: center; gap: 14px;
+    font-family: var(--bf-font-strong); font-size: 22px; letter-spacing: .2em; text-transform: uppercase;
+    border-bottom: 4px solid currentColor; padding-bottom: 8px; width: 100%;
+  }
+  .r-flag .page { margin-left: auto; opacity: .7; }
+  .r-body h2 { font-family: var(--bf-font-display); font-weight: var(--bf-display-weight);
+               font-size: 92px; text-transform: none; line-height: .95; letter-spacing: -0.03em; margin: 0; }
+  .r-body .standfirst { font-size: 38px; line-height: 1.2; font-family: var(--bf-font-strong); margin: 0; }
+  .r-body .text p { font-size: 31px; line-height: 1.45; margin: 0 0 20px; }
+  .r-body .text p:first-child::first-letter {
+    float: left; font-family: var(--bf-font-display); font-weight: var(--bf-display-weight);
+    font-size: 132px; line-height: .78; padding: 8px 14px 0 0;
+  }
+  .related {
+    font-family: var(--bf-font-strong); font-size: 24px; letter-spacing: .06em; text-transform: uppercase;
+    padding: 16px 20px; border: 4px solid currentColor; align-self: stretch;
+  }
+  .related b { display: block; letter-spacing: .22em; margin-bottom: 6px; opacity: .75; }
+  .comments { display: flex; flex-direction: column; gap: 16px; margin-top: 6px; }
+  .comments h4 {
+    margin: 0; font-family: var(--bf-font-strong); font-size: 24px; letter-spacing: .22em;
+    text-transform: uppercase; display: flex; align-items: center; gap: 16px;
+  }
+  .comments h4::after { content: ""; flex: 1; height: 3px; background: currentColor; opacity: .5; }
+  .cm {
+    background: #fff; color: #1d2427; padding: 18px 26px 18px 30px; font-size: 28px; line-height: 1.32;
+    position: relative;
+    clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+  }
+  .cm::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 8px; background: #1d2427; }
+  .cm.sub { margin-left: 64px; font-size: 26px; background: rgba(255,255,255,.72); }
+  .cm b { display: block; font-family: var(--bf-font-strong); font-size: 21px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 6px; color: #58626a; }
+  .cm.anon b { font-style: italic; text-transform: none; letter-spacing: .02em; }
+
+  .closebtn {
+    position: absolute; right: 48px; bottom: 40px; z-index: 40; min-height: var(--bf-touch); padding: 0 44px;
+    font-family: var(--bf-font-strong); font-size: 28px; letter-spacing: .1em; text-transform: uppercase;
+    background: #1d2427; color: #fff;
+    clip-path: polygon(var(--bf-cut) 0, 100% 0, 100% calc(100% - var(--bf-cut)), calc(100% - var(--bf-cut)) 100%, 0 100%, 0 var(--bf-cut));
+  }
   .note { font-size: 24px; opacity: .7; }
 
-  .progress { position: absolute; left: 48px; right: 48px; bottom: 14px; height: 8px; background: rgba(255,255,255,.14); }
-  .progress i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--bf-accent); width: 20%; transition: left 400ms ease; }
-  body.idle .progress i { background: var(--bf-web-red); }
+  .progress { position: absolute; left: 48px; right: 48px; bottom: 14px; height: 8px; background: rgba(29,36,39,.18); }
+  .progress i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--bf-web-red); width: 20%; transition: left 400ms ease; }
 </style>
 </head>
 <body>
@@ -92,18 +183,25 @@
     </div>
   </header>
 
-  <div class="head">
-    <h1 data-i18n="bento.title">Het Gerucht</h1>
-    <p data-i18n="bento.lead">Tik op een bericht voor het hele verhaal.</p>
+  <div class="masthead">
+    <div class="rule"></div>
+    <div class="mast-row">
+      <h1 data-i18n="bento.title">Het <em>Gerucht</em></h1>
+      <div class="issue"><span data-i18n="bento.issue">December 2026</span><b data-i18n="bento.free">Gratis</b></div>
+    </div>
+    <div class="rule thin"></div>
   </div>
 
   <div class="viewport" id="viewport"><div class="track" id="track"></div></div>
   <div class="progress"><i id="prog"></i></div>
 
   <section class="reader" id="reader" aria-live="polite">
-    <button class="closebtn" id="close" data-i18n="bento.close">Sluiten</button>
-    <div class="r-art"><img id="r-img" alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></div>
+    <div class="r-art">
+      <img id="r-img" alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+      <div class="caption" id="r-caption"></div>
+    </div>
     <div class="r-body" id="r-body"></div>
+    <button class="closebtn" id="close" data-i18n="bento.close">Sluiten</button>
   </section>
 </div>
 
@@ -117,6 +215,7 @@
   const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
   const D = () => BF.i18n.dict;
+  const pageNo = (i) => String(4 + i * 2).padStart(2, "0");
 
   /* If the English text is not delivered yet, fall back to Dutch and say so. */
   function copyOf(it) {
@@ -127,45 +226,56 @@
 
   function paint() {
     track.innerHTML = "";
-    items.forEach((it) => {
+    items.forEach((it, i) => {
       const { c } = copyOf(it);
+      const n = (it.nl.comments || []).length;
       const b = el("button", "tile s-" + it.size);
       b.style.setProperty("--c", `var(${it.bg})`);
       b.style.setProperty("--ink", it.ink);
       b.dataset.id = it.id;
       b.innerHTML = `
-        ${c.kicker ? `<span class="kicker">${esc(c.kicker)}</span>` : `<span></span>`}
-        <div><h3>${esc(c.title)}</h3>${c.subtitle ? `<p class="sub">${esc(c.subtitle)}</p>` : ""}</div>
-        <div class="meta"><span>${esc(D()["bento.comments"])} ${(it.nl.comments || []).length}</span><span>${esc(D()["bento.readmore"])} →</span></div>`;
-      b.addEventListener("click", () => openItem(it));
+        <div class="folio"><span class="page">${esc(D()["bento.page"])} ${pageNo(i)}</span><span class="hits">${n}</span></div>
+        <div class="body"><h3>${esc(c.title)}</h3>${c.subtitle ? `<p class="sub">${esc(c.subtitle)}</p>` : ""}</div>
+        <div class="foot">
+          ${c.kicker ? `<span class="kicker"><span>${esc(c.kicker)}</span></span>` : `<span></span>`}
+          <span class="more">${esc(D()["bento.readmore"])}</span>
+        </div>
+        ${it.size === "2x2" || it.size === "2x1" ? `<div class="sticker"><div><b>${esc(D()["bento.reactions"])}</b><i>${n}</i></div></div>` : ""}`;
+      b.addEventListener("click", () => openItem(it, i));
       track.appendChild(b);
+      /* stagger by column so the rack fills left to right */
+      const col = Math.round(b.offsetLeft / 580);
+      b.style.transitionDelay = Math.min(col * 55, 500) + "ms";
+      requestAnimationFrame(() => requestAnimationFrame(() => b.classList.add("is-in")));
     });
   }
 
-  function openItem(it) {
+  function openItem(it, i) {
     const { c, translated } = copyOf(it);
     reader.style.setProperty("--c", `var(${it.bg})`);
     reader.style.setProperty("--ink", it.ink);
     document.getElementById("r-img").src = it.image;
+    document.getElementById("r-caption").textContent = c.subtitle || c.title;
     const body = document.getElementById("r-body");
     const u = D()["bento.nousername"];
     body.innerHTML = `
-      ${c.kicker ? `<span class="kicker" style="align-self:flex-start;font-family:var(--bf-font-strong);font-size:22px;letter-spacing:.14em;text-transform:uppercase;padding:8px 18px;background:#1d2427;color:#fff">${esc(c.kicker)}</span>` : ""}
+      <div class="r-flag"><span>${esc(D()["bento.title"])}</span><span class="page">${esc(D()["bento.page"])} ${pageNo(i)}</span></div>
       <h2>${esc(c.title)}</h2>
-      ${c.subtitle ? `<p class="sub">${esc(c.subtitle)}</p>` : ""}
+      ${c.subtitle ? `<p class="standfirst">${esc(c.subtitle)}</p>` : ""}
       ${!translated ? `<p class="note">${esc(D()["bento.entranslation"])}</p>` : ""}
       <div class="text">${(c.body || []).map((p) => `<p>${esc(p)}</p>`).join("")}</div>
-      ${c.related ? `<div class="related">${esc(D()["bento.related"])}: ${esc(c.related)}</div>` : ""}
+      ${c.related ? `<div class="related"><b>${esc(D()["bento.related"])}</b>${esc(c.related)}</div>` : ""}
       ${(c.comments || []).length ? `<div class="comments"><h4>${esc(D()["bento.comments"])}</h4>${c.comments.map((m) =>
         `<div class="cm ${m.kind === "sub" ? "sub" : ""} ${m.user ? "" : "anon"}"><b>${esc(m.user || u)}</b>${esc(m.text)}</div>`).join("")}</div>` : ""}`;
     body.scrollTop = 0;
+    reader.dataset.item = it.id;
     reader.classList.add("is-open");
     BF.kiosk.wake();
   }
 
   function closeReader() { reader.classList.remove("is-open"); }
 
-  /* Horizontal paging: the grid is wider than the screen. Drag/swipe or use auto mode. */
+  /* Horizontal paging: the rack is wider than the screen. Drag/swipe or use auto mode. */
   let offset = 0, maxOffset = 0;
   function measure() {
     const vw = 1920 - 96;
@@ -189,7 +299,7 @@
     vp.addEventListener("click", (e) => { if (moved > 12) { e.stopPropagation(); e.preventDefault(); } }, true);
   })();
 
-  /* Auto mode: nobody touched it for a while, so walk the feed and open stories by themselves. */
+  /* Auto mode: nobody touched it for a while, so walk the rack and open stories by themselves. */
   let autoTimer = null, ai = 0;
   function startAuto() {
     closeReader(); stopAuto(); ai = 0;
@@ -202,7 +312,7 @@
       setOffset(tile.offsetLeft - 48);
       const it = items.find((x) => x.id === tile.dataset.id);
       autoTimer = setTimeout(() => {
-        if (it) openItem(it);
+        if (it) openItem(it, items.indexOf(it));
         autoTimer = setTimeout(() => { closeReader(); ai++; autoTimer = setTimeout(step, 700); }, 9000);
       }, 2600);
     };
@@ -219,7 +329,15 @@
     items = data.items;
     paint(); setTimeout(() => { measure(); setOffset(0); }, 50);
     BF.kiosk.start();
-    document.addEventListener("bf:lang", () => { paint(); setTimeout(measure, 50); if (reader.classList.contains("is-open")) closeReader(); });
+    /* Switching language must work at any moment, including mid-article. */
+    document.addEventListener("bf:lang", () => {
+      paint(); setTimeout(measure, 50);
+      if (reader.classList.contains("is-open")) {
+        const open = reader.dataset.item;
+        const it = items.find((x) => x.id === open);
+        if (it) openItem(it, items.indexOf(it));
+      }
+    });
     document.addEventListener("bf:idle", startAuto);
     document.addEventListener("bf:active", () => { stopAuto(); });
   });

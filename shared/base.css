@@ -39,7 +39,7 @@ img { -webkit-user-drag: none; }
 .topbar {
   position: absolute; left: 48px; right: 48px; top: 36px;
   display: flex; align-items: center; justify-content: space-between;
-  z-index: 10;
+  z-index: 90;
 }
 .brand {
   display: flex; align-items: center; gap: 16px;
@@ -70,4 +70,21 @@ body.show-grid #stage::after {
     linear-gradient(to right, rgba(255,0,255,.28) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255,0,255,.28) 1px, transparent 1px);
   background-size: 20.408px 20.408px; /* 10 mm on the QM43B-T */
+}
+
+
+/* Motion. Everything animates transform, opacity or colour only, so the GPU
+   handles it and the Tizen browser never re-lays-out mid-animation.
+   Add ?motion=off to any screen to switch all of it off while testing. */
+:root {
+  --bf-ease: cubic-bezier(.22, .8, .28, 1);
+  --bf-fast: 180ms;
+  --bf-med: 420ms;
+  --bf-slow: 720ms;
+}
+html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="off"] *::after {
+  transition: none !important; animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --bf-fast: 0ms; --bf-med: 0ms; --bf-slow: 0ms; }
 }
