@@ -6,67 +6,140 @@
 <title>Bonnefanten · Digitale tarot</title>
 <link rel="stylesheet" href="../shared/base.css">
 <style>
-  /* Stage 1920x1080. Cards are 670:1024. */
-  #stage { transition: background-color 700ms ease; }
+  /* Stage 1920x1080. Cards are 670:1024.
+     The card is the boss: paper, ink, a printed frame and an ornament. The
+     Bonnefanten layer is the type and one accent colour per draw, used only
+     in the frame and the labels, never as a flood behind the art. */
 
-  .intro {
-    position: absolute; left: 0; right: 0; top: 150px;
-    display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; padding: 0 200px;
+  :root {
+    --paper: #f4efe3;
+    --paper-deep: #e8e1d0;
+    --ink-hard: #1b1a17;
+    --accent: var(--bf-web-red);
+    --accent-ink: var(--bf-bordeaux);
+    --card-gold: #b06a2a;
+    --frame: 3px;
   }
-  .intro h1 { font-size: 120px; color: var(--bf-accent); }
-  .intro p  { font-size: 38px; margin: 0; max-width: 1100px; }
 
-  /* Fan of face-down cards */
-  .fan { position: absolute; left: 0; right: 0; bottom: 40px; height: 560px; }
+  #stage {
+    background-color: var(--paper);
+    /* printed paper grain, cheap enough for the Tizen browser */
+    background-image:
+      radial-gradient(circle at 18% 22%, rgba(0,0,0,.035) 0 1px, transparent 1px),
+      radial-gradient(circle at 72% 64%, rgba(0,0,0,.03) 0 1px, transparent 1px),
+      radial-gradient(circle at 42% 88%, rgba(0,0,0,.025) 0 1px, transparent 1px);
+    background-size: 7px 7px, 11px 11px, 13px 13px;
+  }
+
+  /* header sits on paper now */
+  .topbar .brand { color: var(--ink-hard); }
+  .topbar .brand-mark { border-color: rgba(27,26,23,.4); color: var(--ink-hard); }
+  .topbar .backlink { color: var(--ink-hard); }
+  .langswitch button { color: var(--ink-hard); border-color: rgba(27,26,23,.4); }
+  .langswitch button[aria-pressed="true"] { background: var(--ink-hard); border-color: var(--ink-hard); color: var(--paper); }
+
+  /* ---------- intro ---------- */
+  .intro {
+    position: absolute; left: 160px; right: 160px; top: 150px;
+    display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center;
+  }
+  .intro h1 {
+    font-family: var(--bf-font-display); font-weight: var(--bf-display-weight);
+    font-size: 104px; line-height: .95; letter-spacing: -.03em; margin: 0; color: var(--ink-hard);
+  }
+  .intro p { font-family: var(--bf-font-strong); font-size: 32px; margin: 0; max-width: 1000px; color: var(--ink-hard); opacity: .85; }
+  .intro .rule { width: 260px; height: 3px; background: var(--accent); }
+
+  /* ---------- fan of face-down cards ---------- */
+  .fan { position: absolute; left: 0; right: 0; bottom: 46px; height: 520px; }
+  /* The card IS the design. No invented back: the visitor sees Sophie's
+     artwork and picks the one that catches the eye. */
   .pick {
-    position: absolute; bottom: 0; width: 240px; height: calc(240px * 1024 / 670);
-    background: var(--bf-web-red); border: 6px solid #1d2427;
+    position: absolute; bottom: 0; width: 226px; height: calc(226px * 1024 / 670);
+    padding: 0; background: var(--paper); border: 2px solid var(--ink-hard);
+    box-shadow: 0 0 0 4px var(--paper), 0 18px 34px rgba(27,26,23,.24);
     transform-origin: 50% 130%;
     transition: transform 240ms cubic-bezier(.2,.9,.3,1.2);
-    display: grid; place-items: center;
+    overflow: hidden;
   }
-  .pick::before { content: ""; position: absolute; inset: 14px; border: 3px solid #1d2427; }
-  .pick span { font-family: var(--bf-font-display); font-weight: var(--bf-display-weight); font-size: 84px; color: #1d2427; }
-  .pick:active { transform: translateY(-30px) rotate(var(--r)) scale(1.05) !important; }
+  .pick img { width: 100%; height: 100%; display: block; object-fit: cover; }
+  .pick:active { transform: translateY(-34px) rotate(var(--r)) scale(1.05) !important; }
 
-  /* Drawn card */
+  /* ---------- drawn card ---------- */
   .reveal { position: absolute; inset: 0; display: none; z-index: 20; }
   .reveal.is-open { display: block; }
 
   .flip {
-    position: absolute; left: 230px; top: 50%;
-    width: 560px; height: calc(560px * 1024 / 670); margin-top: calc(560px * 1024 / 670 / -2);
-    perspective: 2000px;
+    position: absolute; left: 110px; top: 540px;
+    width: 470px; height: calc(470px * 1024 / 670); margin-top: calc(470px * 1024 / 670 / -2);
   }
-  .flip-inner { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 1000ms cubic-bezier(.3,.8,.3,1); }
-  .flip.is-open .flip-inner { transform: rotateY(180deg); }
-  .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: var(--bf-shadow); }
+  .flip-inner {
+    position: absolute; inset: 0; opacity: 0; transform: scale(.94) translateY(22px);
+    transition: transform var(--bf-med) var(--bf-ease), opacity var(--bf-med) var(--bf-ease);
+  }
+  .flip.is-open .flip-inner { opacity: 1; transform: none; }
+  .face { position: absolute; inset: 0; box-shadow: 0 26px 60px rgba(27,26,23,.20); }
   .face img { width: 100%; height: 100%; display: block; }
-  .cover-face { background: var(--bf-web-red); border: 6px solid #1d2427; }
-  .cover-face::before { content: ""; position: absolute; inset: 18px; border: 3px solid #1d2427; }
-  .art-face { transform: rotateY(180deg); }
+  .face img.reversed { transform: rotate(180deg); }
+  .art-face::after {                     /* a printed edge, so the art sits on paper like the object */
+    content: ""; position: absolute; inset: -14px; border: 2px solid var(--ink-hard); pointer-events: none;
+  }
 
+  /* ---------- the reading, on a second sheet of paper ---------- */
   .card-copy {
-    position: absolute; left: 920px; right: 130px; top: 0; bottom: 0;
-    display: flex; flex-direction: column; justify-content: center; gap: 26px;
-    opacity: 0; transform: translateY(22px);
+    position: absolute; left: 660px; right: 110px; top: 132px; bottom: 96px;
+    background: var(--paper); border: var(--frame) solid var(--ink-hard);
+    box-shadow: 0 26px 60px rgba(27,26,23,.16);
+    padding: 44px 56px 40px;
+    display: flex; flex-direction: column; gap: 18px;
+    opacity: 0; transform: translateY(18px);
     transition: opacity var(--bf-med) var(--bf-ease) 260ms, transform var(--bf-med) var(--bf-ease) 260ms;
   }
-  .reveal.is-open .card-copy { opacity: 1; transform: translateY(0); }
-  .tag {
-    align-self: flex-start; padding: 12px 30px; font-family: var(--bf-font-strong);
-    font-size: 26px; letter-spacing: .16em; text-transform: uppercase;
-    background: var(--bf-ink); color: #1d2427;
-    clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+  .card-copy::before {                   /* the card's double frame, carried over */
+    content: ""; position: absolute; inset: 12px; border: 2px solid var(--accent); pointer-events: none;
   }
-  .card-copy h2 { font-size: 128px; }
-  .card-copy p  { font-size: 36px; margin: 0; max-width: 780px; }
+  .reveal.is-open .card-copy { opacity: 1; transform: translateY(0); }
+
+  .copy-head { display: flex; align-items: center; gap: 24px; }
+  .numeral {                             /* the numeral in its printed box, as on the card */
+    flex: none; width: 92px; height: 92px; display: grid; place-items: center;
+    border: 2px solid var(--ink-hard); outline: 1px solid var(--ink-hard); outline-offset: 4px;
+    font-family: var(--bf-font-display); font-weight: var(--bf-display-weight);
+    font-size: 46px; color: var(--ink-hard); letter-spacing: -.02em;
+  }
+  .copy-head .titles { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .tag {
+    font-family: var(--bf-font-strong); font-size: 19px; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--accent-ink);
+  }
+  .card-copy h2 {
+    font-family: var(--bf-font-display); font-weight: var(--bf-display-weight);
+    font-size: 58px; line-height: 1; letter-spacing: -.02em; margin: 0; color: var(--ink-hard);
+  }
+  .ornament { height: 26px; display: flex; align-items: center; gap: 14px; }
+  .ornament::before, .ornament::after { content: ""; flex: 1; height: 1px; background: rgba(27,26,23,.35); }
+  .ornament i {
+    width: 14px; height: 14px; background: var(--accent); flex: none;
+    transform: rotate(45deg);
+  }
+  .scroll { overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; gap: 16px; }
+  .scroll::-webkit-scrollbar { display: none; }
+  .label {
+    font-family: var(--bf-font-strong); font-size: 18px; letter-spacing: .22em; text-transform: uppercase;
+    color: var(--accent-ink); margin: 0;
+  }
+  .body-text {
+    font-family: var(--bf-font-strong); font-size: 26px; line-height: 1.46; margin: 0;
+    color: var(--ink-hard); max-width: 980px;
+  }
+  .note { font-family: var(--bf-font-strong); font-size: 17px; opacity: .6; margin: 0; }
   .again {
-    align-self: flex-start; min-height: var(--bf-touch); padding: 0 48px; margin-top: 10px;
-    font-family: var(--bf-font-strong); font-size: 30px; letter-spacing: .08em; text-transform: uppercase;
-    background: #1d2427; color: #fff;
+    align-self: flex-start; min-height: var(--bf-touch); padding: 0 44px; margin-top: auto;
+    font-family: var(--bf-font-strong); font-size: 24px; letter-spacing: .1em; text-transform: uppercase;
+    background: var(--ink-hard); color: var(--paper);
     clip-path: polygon(var(--bf-cut) 0, 100% 0, 100% calc(100% - var(--bf-cut)), calc(100% - var(--bf-cut)) 100%, 0 100%, 0 var(--bf-cut));
   }
+  .again:active { background: var(--accent-ink); }
 </style>
 </head>
 <body>
@@ -81,6 +154,7 @@
 
   <section class="intro" id="intro">
     <h1 data-i18n="tarot.title">Kaart van de dag</h1>
+    <div class="rule"></div>
     <p data-i18n="tarot.lead">Kies een kaart.</p>
   </section>
   <div class="fan" id="fan"></div>
@@ -88,14 +162,26 @@
   <section class="reveal" id="reveal" aria-live="polite">
     <div class="flip" id="flip">
       <div class="flip-inner">
-        <div class="face cover-face"></div>
         <div class="face art-face"><img id="art" alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></div>
       </div>
     </div>
+
     <div class="card-copy" id="copy">
-      <span class="tag" id="tag"></span>
-      <h2 id="r-title"></h2>
-      <p id="r-note"></p>
+      <div class="copy-head">
+        <span class="numeral" id="r-numeral"></span>
+        <span class="titles">
+          <span class="tag" id="tag"></span>
+          <h2 id="r-title"></h2>
+        </span>
+      </div>
+      <div class="ornament" aria-hidden="true"><i></i></div>
+      <div class="scroll" id="r-scroll">
+        <p class="label" id="l-betekenis"></p>
+        <p class="body-text" id="r-betekenis"></p>
+        <p class="label" id="l-interpretatie"></p>
+        <p class="body-text" id="r-interpretatie"></p>
+        <p class="note" id="r-note"></p>
+      </div>
       <button class="again" id="again" data-i18n="tarot.again">Trek opnieuw</button>
     </div>
   </section>
@@ -105,12 +191,17 @@
 <script src="../shared/i18n.js"></script>
 <script src="../shared/kiosk.js"></script>
 <script>
-  /* One saturated field per draw, like the website. Sophie's idea:
-     a plain background that changes colour when the card turns. [bg, ink] */
-  const FIELDS = [
-    ["--bf-web-yellow", "#1d2427"], ["--bf-web-red", "#ffffff"], ["--bf-web-teal", "#ffffff"],
-    ["--bf-web-purple", "#ffffff"], ["--bf-felblauw", "#ffffff"], ["--bf-bordeaux", "#ffffff"],
-    ["--bf-lichtgroen", "#1d2427"], ["--bf-web-pink-p", "#1d2427"], ["--bf-lanzblauw", "#ffffff"]
+  /* One accent per draw, from the Bonnefanten palette. It only touches the
+     printed frame, the labels and the ornament; the paper stays paper. */
+  /* [frame, label]. The frame may be any brand colour; the label colour is
+     chosen to stay above 4.5:1 against the paper, so small caps stay legible. */
+  const ACCENTS = [
+    ["--bf-web-red", "--bf-bordeaux"], ["--bf-bordeaux", "--bf-bordeaux"],
+    ["--bf-web-teal", "--bf-web-teal"], ["--bf-felblauw", "--bf-lanzblauw"],
+    ["--bf-web-purple", "--bf-web-purple"], ["--bf-lichtgroen", "--bf-donkergroen"],
+    ["--bf-rossigeel", "--bf-bordeaux"], ["--bf-donkerroze", "--bf-bordeaux"],
+    ["--bf-lanzblauw", "--bf-lanzblauw"], ["--bf-petrol", "--bf-petrol"],
+    ["--bf-felrood", "--bf-bordeaux"], ["--bf-donkergroen", "--bf-donkergroen"]
   ];
   const stage = document.getElementById("stage");
   const reveal = document.getElementById("reveal");
@@ -122,17 +213,17 @@
   function paintFan() {
     const fan = document.getElementById("fan");
     fan.innerHTML = "";
-    const n = cards.length, spread = 1740, start = (1920 - spread) / 2;
+    const n = cards.length, spread = 1700, start = (1920 - spread) / 2;
     cards.forEach((c, i) => {
       const t = n === 1 ? 0.5 : i / (n - 1);
-      const rot = (t - 0.5) * 20, lift = Math.abs(t - 0.5) * 80;
+      const rot = (t - 0.5) * 18, lift = Math.abs(t - 0.5) * 74;
       const el = document.createElement("button");
       el.className = "pick";
-      el.style.left = (start + t * (spread - 240)) + "px";
+      el.style.left = (start + t * (spread - 226)) + "px";
       el.style.transform = `translateY(${lift}px) rotate(${rot}deg)`;
       el.style.setProperty("--r", rot + "deg");
-      el.setAttribute("aria-label", BF.i18n.t(c, "title"));
-      el.innerHTML = `<span>${c.numeral}</span>`;
+      el.setAttribute("aria-label", `${c.numeral} · ${BF.i18n.t(c, "title")}`);
+      el.innerHTML = `<img src="${c.front}" alt="">`;
       el.addEventListener("click", () => draw(i));
       fan.appendChild(el);
     });
@@ -141,14 +232,16 @@
   function draw(i) {
     current = cards[i];
     upright = Math.random() < 0.5;            // 12 cards x 2 orientations = 24 readings
-    const [bg, ink] = FIELDS[Math.floor(Math.random() * FIELDS.length)];
-    stage.style.backgroundColor = cssVar(bg);
-    reveal.style.color = ink;
+    const [frame, ink] = ACCENTS[Math.floor(Math.random() * ACCENTS.length)];
+    stage.style.setProperty("--accent", `var(${frame})`);
+    stage.style.setProperty("--accent-ink", `var(${ink})`);
 
-    // The museum's finished card has its text built into the art.
-    // Upright: "back with text" file. Reversed: the rotated one. Placeholder cards fall back to the front art.
+    /* The card shows the drawing, the way a printed card is looked at.
+       The reading lives beside it as real text, big enough for the panel;
+       the text baked into the card back is far too small to read at 3 m. */
     const art = document.getElementById("art");
-    art.src = (upright ? current.backUpright : current.backReversed) || current.front;
+    art.src = current.front;
+    art.classList.toggle("reversed", !upright);
 
     fillCopy();
     flip.classList.remove("is-open");
@@ -161,10 +254,16 @@
 
   function fillCopy() {
     if (!current) return;
-    document.getElementById("tag").textContent = BF.i18n.dict[upright ? "tarot.upright" : "tarot.reversed"];
+    const D = BF.i18n.dict;
+    document.getElementById("tag").textContent = D[upright ? "tarot.upright" : "tarot.reversed"];
+    document.getElementById("r-numeral").textContent = current.numeral;
     document.getElementById("r-title").textContent = BF.i18n.t(current, "title");
-    // The text itself is on the card art. In NL/EN the card art differs per language once the museum delivers it.
-    document.getElementById("r-note").textContent = current.real ? "" : BF.i18n.dict["tarot.placeholder"];
+    document.getElementById("l-betekenis").textContent = D["tarot.labelBetekenis"];
+    document.getElementById("l-interpretatie").textContent = D["tarot.labelInterpretatie"];
+    document.getElementById("r-betekenis").textContent = BF.i18n.t(current, "betekenis");
+    document.getElementById("r-interpretatie").textContent = BF.i18n.t(current, "interpretatie");
+    document.getElementById("r-note").textContent = current.real ? D["tarot.provisional"] : D["tarot.placeholder"];
+    document.getElementById("r-scroll").scrollTop = 0;
   }
 
   function reset() {
@@ -172,7 +271,8 @@
     flip.classList.remove("is-open");
     document.getElementById("fan").style.display = "";
     document.getElementById("intro").style.display = "";
-    stage.style.backgroundColor = "";
+    stage.style.removeProperty("--accent");
+    stage.style.removeProperty("--accent-ink");
     current = null;
   }
 

@@ -51,7 +51,7 @@
   }
   .masthead h1 em { font-style: normal; color: var(--red); }
   .masthead .creed {
-    text-align: right; font-family: var(--bf-font-strong); font-size: 18px; line-height: 1.35;
+    display: flex; flex-direction: column; gap: 2px; text-align: right; font-family: var(--bf-font-strong); font-size: 18px; line-height: 1.35;
     letter-spacing: .12em; text-transform: uppercase; color: var(--ink-hard); opacity: .75; max-width: 360px;
   }
 
@@ -83,13 +83,23 @@
   .folio .page-no { background: var(--ink-hard); color: var(--paper); padding: 3px 9px; }
   .folio .reactions { opacity: .7; }
   .folio .dots { flex: 1; height: 1px; background: rgba(29,36,39,.35); }
-  .folio .go { font-size: 21px; line-height: 1; letter-spacing: 0; opacity: .8; transform: translateX(0); transition: transform var(--bf-fast) var(--bf-ease); }
-  .rail .folio .go { font-size: 14px; }
+  /* A tab, not a hint: filled, boxed, and it says what happens next. */
+  .folio .go {
+    display: inline-flex; align-items: center; gap: 9px; flex: none;
+    background: var(--ink-hard); color: var(--paper); padding: 5px 12px;
+    font-size: 15px; letter-spacing: .14em; text-transform: uppercase; line-height: 1.1;
+    transition: background-color var(--bf-fast) linear;
+  }
+  .folio .go b { font-weight: 800; letter-spacing: .1em; }
+  .folio .go .go-arrow { transition: transform var(--bf-fast) var(--bf-ease); }
+  .rail .folio .go { font-size: 11px; padding: 3px 7px; gap: 5px; }
   /* it opens something: say so with the cursor and answer the press */
   .story { cursor: pointer; transition: transform var(--bf-fast) var(--bf-ease), background-color var(--bf-fast) linear; }
   .story:active { transform: scale(.988); }
-  .story:active .folio .go, .story.is-focus .folio .go { transform: translateX(4px); opacity: 1; }
-  .story.is-focus { outline: 3px solid var(--ink-hard); outline-offset: -3px; }
+  .story:focus { outline: none; }
+  .story:focus-visible { outline: 3px solid var(--ink-hard); outline-offset: -3px; }
+  .story:active .folio .go-arrow, .story.is-focus .folio .go-arrow { transform: translateX(4px); }
+  .story:active .folio .go { background: var(--red); }
   /* one gentle pulse on the lead after a few idle seconds, to teach the tap */
   @keyframes lead-nudge { 0%, 100% { transform: none; } 45% { transform: scale(1.012); } }
   .is-lead.nudge { animation: lead-nudge 1.15s var(--bf-ease) 3; }
@@ -216,7 +226,7 @@
 
   <div class="masthead">
     <h1 id="masthead">Het <em>Gerucht</em></h1>
-    <div class="creed" data-i18n="bento.creed2">Het roddelblad van het Bonnefanten<br>Maastricht · sinds altijd</div>
+    <div class="creed"><span data-i18n="bento.creed2">Het roddelblad van het Bonnefanten</span><span data-i18n="bento.creed3">Maastricht</span></div>
   </div>
 
   <div class="page">
@@ -277,9 +287,11 @@
     const { c } = copyOf(it);
     const reactions = (c.comments || []).length;
     return `<button class="story ${cls}" data-id="${it.id}" data-i="${i}" aria-haspopup="dialog">
-      <span class="folio"><span class="page-no">${esc(D()["bento.page"])} ${pageNo(i)}</span>
+      <span class="folio">
         <span class="reactions">${reactions} ${esc(D()["bento.reactions"])}</span>
-        <span class="dots"></span><span class="go" aria-hidden="true">&#8594;</span></span>
+        <span class="dots"></span>
+        <span class="go"><span class="go-word">${esc(D()["bento.readpage"])}</span><b>${esc(D()["bento.pageShort"])} ${i + 2}</b><span class="go-arrow" aria-hidden="true">&#8594;</span></span>
+      </span>
       <h2>${esc(c.title)}</h2>
       ${cls === "is-lead" && c.subtitle ? `<p class="standfirst">${esc(c.subtitle)}</p>` : ""}
       ${cls === "is-lead" && (c.body || [])[0] ? `<p class="excerpt">${esc(c.body[0])}</p>` : ""}
@@ -394,8 +406,12 @@
         if (it) openItem(it, Number(document.querySelector(`[data-id="${it.id}"]`).dataset.i));
       }
     });
-    document.addEventListener("bf:idle", startAuto);
-    document.addEventListener("bf:active", stopAuto);
+    /* The idle walk used to open and close stories on its own. On the panel that
+       read as a glitch: a story appeared and vanished while nobody had touched
+       anything. The attract is now the single pulse on the lead (see above).
+       To bring the walk back, uncomment these two lines. */
+    // document.addEventListener("bf:idle", startAuto);
+    // document.addEventListener("bf:active", stopAuto);
   });
 })();
 </script>

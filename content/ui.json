@@ -48,8 +48,14 @@
   "bento.issue": "December 2026",
   "bento.free": "Gratis",
   "bento.creed": "Schokkend nieuws uit de collectie",
-  "bento.creed2": "Het roddelblad van het Bonnefanten<br>Maastricht",
-  "bento.tapforstory": "Tik op een bericht voor het hele verhaal"
+  "bento.creed2": "Het roddelblad van het Bonnefanten",
+  "bento.tapforstory": "Tik op een bericht voor het hele verhaal",
+  "bento.creed3": "Maastricht",
+  "bento.readpage": "Lees",
+  "bento.pageShort": "p.",
+  "tarot.labelBetekenis": "Betekenis",
+  "tarot.labelInterpretatie": "Interpretatie",
+  "tarot.provisional": "De leesteksten zijn nog voorlopige tekst van het museum."
  },
  "en": {
   "hub.kicker": "Bonnefanten · exhibition",
@@ -100,7 +106,13 @@
   "bento.issue": "December 2026",
   "bento.free": "Free",
   "bento.creed": "Shocking news from the collection",
-  "bento.creed2": "The Bonnefanten's gossip sheet<br>Maastricht",
-  "bento.tapforstory": "Tap a story for the whole thing"
+  "bento.creed2": "The Bonnefanten's gossip sheet",
+  "bento.tapforstory": "Tap a story for the whole thing",
+  "bento.creed3": "Maastricht",
+  "bento.readpage": "Read",
+  "bento.pageShort": "p.",
+  "tarot.labelBetekenis": "Meaning",
+  "tarot.labelInterpretatie": "Interpretation",
+  "tarot.provisional": "These readings are still provisional text from the museum."
  }
 }

@@ -1,4 +1,4 @@
-# Bonnefanten · interactive installations, base build v0.5
+# Bonnefanten · interactive installations, base build v0.10
 
 Three local-first installations for the exhibition opening **11 March 2027**.
 Plain HTML, CSS and JS. No framework, no build step, no CDN, no internet.
@@ -9,6 +9,73 @@ python3 -m http.server 8080      # then open http://localhost:8080
 ```
 
 Serve it over HTTP (not file://), the screens load their content from `content/*.json`.
+
+## v0.10 · The cards are the designs (2026-12-18)
+
+No invented card back. The fan shows Sophie's artwork on every card, so the
+visitor picks the design that catches the eye; the numeral sits in the art
+itself. Placeholder cards stay honest: dashed circle, question mark, the word
+PLACEHOLDER. Picking a card now lifts it into place (transform and opacity only)
+instead of a 3D flip, because there is no back to turn over.
+
+Everything else stays: paper, printed frame, numeral box, ornament, one accent
+pair per draw, reading text as real text at 12.7 mm.
+
+## v0.9 · The deck has its own colour (2026-12-18)
+
+Paper background plus paper cards made the fan disappear. The backs are now ink
+dark with the card's gold frame inside and a 4 px paper gap between them, so the
+deck reads as separate objects on the surface. The card and the reading sheet
+both carry a soft shadow, so they sit on the paper instead of being printed on it.
+
+## v0.8 · Tarot built on the card's own language (2026-12-18)
+
+The screen now takes its visual language from Sophie's card rather than from the
+brand alone: warm paper with a faint print grain, a black frame with a thin
+accent rule inside it, the numeral in a printed box, a small ornament and
+letterspaced small caps for the labels. Bonnefanten contributes the type and one
+accent colour per draw, used only on the frame, the labels and the ornament.
+
+Legibility was the real problem. The reading is baked into the card art at
+670x1024, which on the panel works out to about 5 mm of text, unreadable at
+three metres. So the card now shows the illustration and the text is set as real
+text in the panel: 26 px on the 1920 stage, which is 12.7 mm on the QM43B-T,
+with a 15:1 contrast against the paper.
+
+Accents come as pairs [frame, label]. Every pair clears 4.5:1 on the paper
+(worst case 5.29:1), because the frame may be any brand colour but a small caps
+label may not.
+
+Reversed draws rotate the illustration 180 degrees, the way a printed card is
+laid down.
+
+## v0.7 · Het Gerucht stopped moving on its own (2026-12-11)
+
+Digna saw a story appear and vanish without touching anything, plus boxes around
+a headline. Both came from the idle walk: 45 s without touch started a loop that
+outlined a story and opened it, then closed it again. Removed.
+
+- No automatic opening or closing on Het Gerucht.
+- No outline box around headlines. A focus ring is now keyboard-only
+  (`:focus-visible`), never drawn after a tap.
+- The attract is the single 8 s pulse on the lead, which stops at the first touch.
+- Tarot and photobooth still reset after 45 s, on purpose: that clears the screen
+  for the next visitor instead of leaving a stranger's card or photo up.
+
+To bring the walk back, uncomment the two `bf:idle` lines in bentogrid/index.html.
+
+## v0.6 · Copy fix and a real call to action (2026-12-11)
+
+Two fixes after review:
+
+- No HTML in translation strings. `content/ui.json` values are inserted as plain
+  text, so a `<br>` showed up literally in the masthead. The creed is now two
+  elements with two keys (bento.creed2 / bento.creed3). Rule: strings stay plain
+  text, markup lives in the HTML.
+- The thin arrow was too quiet to read as "this opens". Each story now carries a
+  filled tab in its folio line: "Lees p. 2 ->" in ink on paper, with the page
+  number inside it. It turns red and the arrow slides while pressed. The bottom
+  rail gets a smaller version of the same tab.
 
 ## v0.5 · Tap affordance on Het Gerucht (2026-12-11)
 
@@ -110,13 +177,14 @@ The logo (the Bonnefanten wordmark) is also still to come as a file.
 ## Behaviour already built
 
 - **Tarot** ("kaart van de dag", Sophie's concept): pick a face-down card, it flips, drawn upright or reversed at random
-  (12 x 2 = 24 readings). The background changes to a new brand colour on every draw (Sophie's idea).
-- **Bentogrid** ("Het Gerucht"): scrolling gossip feed, tap a story for the full text and reader comments. After
-  45 s without touch it starts walking through the feed and opening stories by itself (auto mode).
-  Tile layout is gap-free and every headline fits whole, checked by measurement.
+  (12 x 2 = 24 readings). The card shows the illustration; the reading sits beside it as real text.
+- **Bentogrid** ("Het Gerucht"): one tabloid front page, all 13 stories visible, tap a story for the full text
+  and reader comments. Nothing opens by itself; the only sign of life is a single pulse on the lead after
+  8 quiet seconds, which the first touch cancels. Every headline fits whole, checked by measurement.
 - **Photobooth**: camera, costume overlay, 3-2-1 capture, cost reveal. The photo lives in memory only, never uploaded or saved.
 - **Language**: NL/EN switch, or `?lang=nl` / `?lang=en` to lock a kiosk.
-- **Idle**: 45 s (`--bf-idle-ms`), every screen resets.
+- **Idle**: 45 s (`--bf-idle-ms`). Tarot and photobooth reset to their start screen so the next visitor
+  begins clean; Het Gerucht stays exactly as it is.
 
 ## Still open
 
