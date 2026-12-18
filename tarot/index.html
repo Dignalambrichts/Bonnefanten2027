@@ -73,11 +73,24 @@
     position: absolute; left: 110px; top: 540px;
     width: 470px; height: calc(470px * 1024 / 670); margin-top: calc(470px * 1024 / 670 / -2);
   }
+  .flip { cursor: pointer; }
   .flip-inner {
-    position: absolute; inset: 0; opacity: 0; transform: scale(.94) translateY(22px);
+    position: absolute; inset: 0; opacity: 0;
+    transform: scale(.94) translateY(22px);
+    transform-style: preserve-3d;
     transition: transform var(--bf-med) var(--bf-ease), opacity var(--bf-med) var(--bf-ease);
   }
   .flip.is-open .flip-inner { opacity: 1; transform: none; }
+  /* drawn: the reading side faces the visitor, the front is one tap away */
+  .flip.is-open.is-flipped .flip-inner { transform: rotateY(180deg); }
+  .flip.is-open.is-flipped .flip-inner { transition-delay: 260ms; }
+  .face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .back-face { transform: rotateY(180deg); }
+  .turn-hint {
+    position: absolute; left: 0; right: 0; bottom: -54px; text-align: center;
+    font-family: var(--bf-font-strong); font-size: 18px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--ink-hard); opacity: .72;
+  }
   .face { position: absolute; inset: 0; box-shadow: 0 26px 60px rgba(27,26,23,.20); }
   .face img { width: 100%; height: 100%; display: block; }
   .face img.reversed { transform: rotate(180deg); }
@@ -133,8 +146,16 @@
     color: var(--ink-hard); max-width: 980px;
   }
   .note { font-family: var(--bf-font-strong); font-size: 17px; opacity: .6; margin: 0; }
+  .actions { display: flex; gap: 18px; align-items: center; margin-top: auto; }
+  .turn-btn {
+    min-height: var(--bf-touch); padding: 0 40px;
+    font-family: var(--bf-font-strong); font-size: 24px; letter-spacing: .1em; text-transform: uppercase;
+    background: transparent; color: var(--ink-hard); border: 3px solid var(--ink-hard);
+    clip-path: polygon(var(--bf-cut) 0, 100% 0, 100% calc(100% - var(--bf-cut)), calc(100% - var(--bf-cut)) 100%, 0 100%, 0 var(--bf-cut));
+  }
+  .turn-btn:active { background: var(--ink-hard); color: var(--paper); }
   .again {
-    align-self: flex-start; min-height: var(--bf-touch); padding: 0 44px; margin-top: auto;
+    min-height: var(--bf-touch); padding: 0 44px;
     font-family: var(--bf-font-strong); font-size: 24px; letter-spacing: .1em; text-transform: uppercase;
     background: var(--ink-hard); color: var(--paper);
     clip-path: polygon(var(--bf-cut) 0, 100% 0, 100% calc(100% - var(--bf-cut)), calc(100% - var(--bf-cut)) 100%, 0 100%, 0 var(--bf-cut));
@@ -163,7 +184,9 @@
     <div class="flip" id="flip">
       <div class="flip-inner">
         <div class="face art-face"><img id="art" alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></div>
+        <div class="face back-face"><img id="art-back" alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></div>
       </div>
+      <span class="turn-hint" id="turn-hint" data-i18n="tarot.turn">Tik om de kaart te draaien</span>
     </div>
 
     <div class="card-copy" id="copy">
@@ -182,7 +205,10 @@
         <p class="body-text" id="r-interpretatie"></p>
         <p class="note" id="r-note"></p>
       </div>
-      <button class="again" id="again" data-i18n="tarot.again">Trek opnieuw</button>
+      <div class="actions">
+        <button class="turn-btn" id="turn-btn">Bekijk de voorkant</button>
+        <button class="again" id="again" data-i18n="tarot.again">Trek opnieuw</button>
+      </div>
     </div>
   </section>
 </div>
@@ -242,13 +268,22 @@
     const art = document.getElementById("art");
     art.src = current.front;
     art.classList.toggle("reversed", !upright);
+    /* The reading lives on the card's back, as delivered. It shows first; the
+       front design is one tap away, and the panel carries the same text big. */
+    document.getElementById("art-back").src =
+      (upright ? current.backUpright : current.backReversed) || current.front;
 
     fillCopy();
-    flip.classList.remove("is-open");
+    flip.classList.remove("is-open", "is-flipped");
+    setTurnLabel();
     document.getElementById("fan").style.display = "none";
     document.getElementById("intro").style.display = "none";
     reveal.classList.add("is-open");
-    requestAnimationFrame(() => requestAnimationFrame(() => flip.classList.add("is-open")));
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      flip.classList.add("is-open");
+      flip.classList.add("is-flipped");
+      setTurnLabel();          /* the card lands on its text side */
+    }));
     BF.kiosk.wake();
   }
 
@@ -268,7 +303,7 @@
 
   function reset() {
     reveal.classList.remove("is-open");
-    flip.classList.remove("is-open");
+    flip.classList.remove("is-open", "is-flipped");
     document.getElementById("fan").style.display = "";
     document.getElementById("intro").style.display = "";
     stage.style.removeProperty("--accent");
@@ -277,6 +312,20 @@
   }
 
   document.getElementById("again").addEventListener("click", reset);
+  const turnBtn = document.getElementById("turn-btn");
+  function setTurnLabel() {
+    const D = BF.i18n.dict || {};
+    const showingBack = flip.classList.contains("is-flipped");
+    turnBtn.textContent = showingBack ? (D["tarot.turnFront"] || "Bekijk de voorkant")
+                                      : (D["tarot.turnBack"] || "Bekijk de tekstkant");
+    turnBtn.setAttribute("aria-pressed", String(!showingBack));
+  }
+  function toggleCard() {
+    flip.classList.toggle("is-flipped");
+    setTurnLabel();
+  }
+  flip.addEventListener("click", toggleCard);
+  turnBtn.addEventListener("click", (e) => { e.stopPropagation(); toggleCard(); });
 
   Promise.all([
     BF.i18n.init({ src: "../content/ui.json" }),
@@ -285,7 +334,7 @@
     cards = data.cards;
     paintFan();
     BF.kiosk.start();
-    document.addEventListener("bf:lang", () => { paintFan(); fillCopy(); });
+    document.addEventListener("bf:lang", () => { paintFan(); fillCopy(); setTurnLabel(); });
     document.addEventListener("bf:idle", reset);
   });
 </script>

@@ -55,7 +55,10 @@
   "bento.pageShort": "p.",
   "tarot.labelBetekenis": "Betekenis",
   "tarot.labelInterpretatie": "Interpretatie",
-  "tarot.provisional": "De leesteksten zijn nog voorlopige tekst van het museum."
+  "tarot.provisional": "De leesteksten zijn nog voorlopige tekst van het museum.",
+  "tarot.turn": "Tik om de kaart te draaien",
+  "tarot.turnFront": "Bekijk de voorkant",
+  "tarot.turnBack": "Bekijk de tekstkant"
  },
  "en": {
   "hub.kicker": "Bonnefanten · exhibition",
@@ -113,6 +116,9 @@
   "bento.pageShort": "p.",
   "tarot.labelBetekenis": "Meaning",
   "tarot.labelInterpretatie": "Interpretation",
-  "tarot.provisional": "These readings are still provisional text from the museum."
+  "tarot.provisional": "These readings are still provisional text from the museum.",
+  "tarot.turn": "Tap to turn the card",
+  "tarot.turnFront": "See the front",
+  "tarot.turnBack": "See the text side"
  }
 }

@@ -1,4 +1,4 @@
-# Bonnefanten · interactive installations, base build v0.10
+# Bonnefanten · interactive installations, base build v0.12
 
 Three local-first installations for the exhibition opening **11 March 2027**.
 Plain HTML, CSS and JS. No framework, no build step, no CDN, no internet.
@@ -9,6 +9,23 @@ python3 -m http.server 8080      # then open http://localhost:8080
 ```
 
 Serve it over HTTP (not file://), the screens load their content from `content/*.json`.
+
+## v0.12 · An explicit way to turn the card (2026-12-18)
+
+The tap-the-card-only route was too quiet; on a panel it read as "there is no
+option". The reading side still lands face up, and the panel now carries a
+second button next to "Trek opnieuw": "Bekijk de voorkant", which becomes
+"Bekijk de tekstkant" once the front is showing. Tapping the card itself still
+turns it too, and the hint under the card stays as a teaching cue.
+
+## v0.11 · Both sides of the card (2026-12-18)
+
+The drawn card now shows its reading side, the way Sophie delivered it: the text
+is on the back, upright or upside down. The front design is one tap away, with a
+hint under the card ("Tik om de kaart te draaien"), so the visitor can turn the
+card over like a real one. The panel on the right still carries the same reading
+as real text at 12.7 mm, because the text printed into the card back is about
+7 mm at this size and cannot be read from three metres.
 
 ## v0.10 · The cards are the designs (2026-12-18)
 
