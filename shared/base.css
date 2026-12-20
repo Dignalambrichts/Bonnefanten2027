@@ -51,9 +51,20 @@ img { -webkit-user-drag: none; }
 }
 .backlink { min-height: var(--bf-touch); display: inline-flex; align-items: center; padding: 0 8px; }
 
+/* The box says what it does. Fixed colours, because the topbar inherits a light
+   ink that disappears on paper. */
+.back-box {
+  gap: 18px; padding: 0 36px 0 28px;
+  background: #ffffff; border: 3px solid #1b1a17; color: #1b1a17;
+  font-family: var(--bf-font-strong); font-size: var(--bf-step-1);
+  letter-spacing: .16em; text-transform: uppercase; text-decoration: none;
+}
+.back-box svg { display: block; flex: none; }
+.back-box:active { background: #1b1a17; color: #ffffff; }
+
 .langswitch { display: flex; gap: 8px; }
 .langswitch button {
-  min-width: 108px; min-height: 64px; padding: 0 28px;
+  min-width: 108px; min-height: var(--bf-touch); padding: 0 28px;
   font-family: var(--bf-font-strong); font-size: var(--bf-step-1); letter-spacing: .12em; color: var(--bf-ink);
   border: 3px solid var(--bf-line);
   clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);

@@ -1,4 +1,4 @@
-# Bonnefanten · interactive installations, base build v0.12
+# Bonnefanten · interactive installations, base build v0.17
 
 Three local-first installations for the exhibition opening **11 March 2027**.
 Plain HTML, CSS and JS. No framework, no build step, no CDN, no internet.
@@ -9,6 +9,84 @@ python3 -m http.server 8080      # then open http://localhost:8080
 ```
 
 Serve it over HTTP (not file://), the screens load their content from `content/*.json`.
+
+## v0.17 · Option 3 is the default, and the corner says what it does (2026-12-20)
+
+- The print-room background (`?bg=3`) is now the default; 1, 2, 4 and 5 stay one
+  parameter away, and the preview bundle opens on 3.
+- The BF mark is gone from the three installation screens. The box now IS the
+  back control: a white sheet with a 3px ink border, an arrow and the word
+  Terug, 223x84 stage px (109x41 mm, the touch minimum). It uses fixed colours
+  because the shared topbar inherits a light ink (#f7f3ee) that disappeared on
+  paper; that was the readability problem at the top left.
+- The NL/EN buttons got the same treatment: solid white ground, ink border, and
+  84 px height so they meet the 41 mm touch rule.
+- The hub keeps the BF mark, since it has no back control.
+
+## v0.16 · Five backgrounds to choose from (2026-12-18)
+
+All five keep the card's drawing style and the gilt edge; they differ in mood.
+Pick one with `?bg=1` to `?bg=5` on any page load, or with the numbered buttons
+in the preview bundle. Default is 1, the version Digna has seen.
+
+1. **Drawing** - the knot emblem as a watermark, three watercolour washes, pen
+   hatching in two corners. The current one, kept as an option.
+2. **Gallery** - the screen hangs in a heavy gilt frame (26 px band, two inner
+   rings and a soft inner shadow), a vignette over the field, and the emblem
+   small in the bottom right like a maker's mark.
+3. **Print room** - a fine etched hatch (45 degrees, 9 px, 8.5% ink) across the
+   whole field, a thin 6 px band, and the emblem large and half off the left edge.
+4. **Sky** - the firmament of a classic deck: 28 gilt stars, two arcs and a
+   crescent, with an 8 px band and an inner gilt rule.
+5. **Certificate** - corner ornaments in all four corners, a double gilt rule at
+   14 and 40 px, a 4 px band, and the emblem centred and faint.
+
+Title contrast against its own background stays between 13.1:1 and 14.3:1 in all
+five, so none of them costs legibility. Each option is one static layer, so the
+cost is the same as before.
+
+## v0.15 · The card's drawing style in the background (2026-12-18)
+
+A neutral surface on its own was too plain, so the background now carries the
+card's own drawing language instead of a colour:
+
+- The knot emblem is lifted from Sophie's card back (crop 150,115 to 520,485 of
+  `schepping-back1.png`, paper made transparent into `assets/deco/emblem.png`)
+  and sits behind the title as a 900 px watermark at 7% opacity. It is her line
+  work, not an imitation.
+- Three watercolour washes in the card's palette (red, green, gold) bleed in from
+  the corners at 5 to 17% opacity.
+- Quick pen hatching sits in two corners at 12%.
+- The 10 px gold band and the ink hairline at 24 px stay.
+
+Everything is a static SVG or PNG with opacity only: no filters, no animation, so
+the Tizen browser keeps up. The layer is pointer-events:none, so taps and the
+language switch keep working on top of it.
+
+## v0.14 · Neutral surface instead of cream (2026-12-18)
+
+The cream was my invention, not the card's. Sampling the delivered art shows the
+front paper at rgb(237,229,218) and the reading sides at rgb(243,243,243): the
+card itself is not consistent, and the reading side is the one the visitor looks
+at. So the page is now a neutral light grey (233,233,232) and the sheets are
+neutral white (247,247,246), taken from the card's reading side. No warmth left
+in the interface, and the sheets separate from the surface by tone, border and
+shadow instead of by colour.
+
+Labels land at 7.19:1 and body text at 16.23:1 on the sheet.
+
+## v0.13 · Transition fixed, stand-in deck, card frame on the page (2026-12-18)
+
+- The jump came from doing two moves on one transform: the entry (scale,
+  translate) and the turn (rotateY) shared the `transform` property, so the
+  delay made the card snap. They are now two elements: `.flip-inner` rises,
+  `.flip-card` turns, and the turn starts 430 ms later in JS so a manual turn
+  stays instant.
+- Cards II to XII point at De Schepping's art in content/tarot.json, so the deck
+  can be seen as a finished spread. They keep `real: false`, so the panel still
+  says the text is provisional. Sophie's files replace the three paths per card.
+- The page now wears the card's printed edge: a 10 px gold band, an ink hairline
+  at 24 px, and a printed flourish with two curls under the title.
 
 ## v0.12 · An explicit way to turn the card (2026-12-18)
 

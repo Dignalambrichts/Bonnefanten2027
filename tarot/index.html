@@ -12,30 +12,86 @@
      in the frame and the labels, never as a flood behind the art. */
 
   :root {
-    --paper: #f4efe3;
-    --paper-deep: #e8e1d0;
+    --page: #e9e9e8;        /* the surface the sheets lie on: neutral, not cream */
+    --paper: #f7f7f6;       /* the sheets themselves, taken from the card's reading side */
+    --paper-deep: #dcdcda;
     --ink-hard: #1b1a17;
     --accent: var(--bf-web-red);
     --accent-ink: var(--bf-bordeaux);
     --card-gold: #b06a2a;
+    --frame-w: 10px;        /* the printed band around the page */
+    --frame-inset: 24px;    /* where the ink hairline sits */
+    --frame-extra: none;
     --frame: 3px;
   }
 
   #stage {
-    background-color: var(--paper);
+    background-color: var(--page);
     /* printed paper grain, cheap enough for the Tizen browser */
     background-image:
-      radial-gradient(circle at 18% 22%, rgba(0,0,0,.035) 0 1px, transparent 1px),
-      radial-gradient(circle at 72% 64%, rgba(0,0,0,.03) 0 1px, transparent 1px),
-      radial-gradient(circle at 42% 88%, rgba(0,0,0,.025) 0 1px, transparent 1px);
-    background-size: 7px 7px, 11px 11px, 13px 13px;
+      radial-gradient(circle at 18% 22%, rgba(0,0,0,.022) 0 1px, transparent 1px),
+      radial-gradient(circle at 72% 64%, rgba(0,0,0,.018) 0 1px, transparent 1px);
+    background-size: 9px 9px, 13px 13px;
+  }
+
+  /* The card's own drawing style as a background: its knot emblem as a watermark,
+     watercolour washes in the card's palette, and quick pen hatching in the
+     corners. Static, no filters, so the Tizen browser keeps up. */
+  .deco { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+  .deco > div { position: absolute; inset: 0; display: none; }
+  .deco > div > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+  /* default: option 1, the drawing itself */
+  #stage[data-bg="1"] .v1, #stage:not([data-bg]) .v1 { display: block; }
+  #stage[data-bg="2"] .v2, #stage[data-bg="3"] .v3,
+  #stage[data-bg="4"] .v4, #stage[data-bg="5"] .v5 { display: block; }
+
+  /* the emblem takes a different place in each option */
+  #stage[data-bg="2"] .deco-emblem { width: 300px; height: 300px; left: auto; right: 74px; top: auto; bottom: 74px; transform: none; opacity: .16; }
+  #stage[data-bg="3"] .deco-emblem { width: 760px; height: 760px; left: -180px; top: 60px; transform: none; opacity: .06; }
+  #stage[data-bg="4"] .deco-emblem { width: 620px; height: 620px; top: 250px; opacity: .06; }
+  #stage[data-bg="5"] .deco-emblem { width: 520px; height: 520px; top: 270px; opacity: .07; }
+
+  /* 2 · gallery: the screen hangs in a heavy gilt frame */
+  #stage[data-bg="2"] { --frame-w: 26px; --frame-inset: 44px;
+    --frame-extra: inset 0 0 0 30px #8a4f1f, inset 0 0 0 33px #1b1a17, inset 0 0 90px rgba(27,26,23,.16); }
+  .gallery-vignette { position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 45%, rgba(255,255,255,.30) 0%, rgba(27,26,23,.10) 100%); }
+  .deco-rail { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+  /* 3 · print room: a fine etched hatch over the whole field */
+  #stage[data-bg="3"] { --frame-w: 6px; --frame-inset: 18px; }
+
+  /* 4 · sky: the firmament of a classic deck */
+  #stage[data-bg="4"] { --frame-w: 8px; --frame-inset: 22px;
+    --frame-extra: inset 0 0 0 11px rgba(176,106,42,.35); }
+
+  /* 5 · certificate: corner ornaments and a double gilt rule */
+  #stage[data-bg="5"] { --frame-w: 4px; --frame-inset: 34px;
+    --frame-extra: inset 0 0 0 14px rgba(176,106,42,.28), inset 0 0 0 40px rgba(176,106,42,.28); }
+  .deco-emblem {
+    position: absolute; left: 50%; top: 300px; width: 900px; height: 900px;
+    transform: translate(-50%, -50%); opacity: .07;
+  }
+  .deco-wash, .deco-hatch { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .deco-hatch { opacity: .12; }
+
+  /* the page wears the card's printed edge: a gold band, then an ink hairline */
+  #stage::before {
+    content: ""; position: absolute; inset: 0; border: var(--frame-w) solid var(--card-gold);
+    box-shadow: var(--frame-extra);
+    pointer-events: none; z-index: 5;
+  }
+  #stage::after {
+    content: ""; position: absolute; inset: var(--frame-inset); border: 2px solid var(--ink-hard);
+    pointer-events: none; z-index: 5;
   }
 
   /* header sits on paper now */
   .topbar .brand { color: var(--ink-hard); }
   .topbar .brand-mark { border-color: rgba(27,26,23,.4); color: var(--ink-hard); }
   .topbar .backlink { color: var(--ink-hard); }
-  .langswitch button { color: var(--ink-hard); border-color: rgba(27,26,23,.4); }
+  .langswitch button { color: #1b1a17; border-color: #1b1a17; background: #ffffff; }
   .langswitch button[aria-pressed="true"] { background: var(--ink-hard); border-color: var(--ink-hard); color: var(--paper); }
 
   /* ---------- intro ---------- */
@@ -48,7 +104,7 @@
     font-size: 104px; line-height: .95; letter-spacing: -.03em; margin: 0; color: var(--ink-hard);
   }
   .intro p { font-family: var(--bf-font-strong); font-size: 32px; margin: 0; max-width: 1000px; color: var(--ink-hard); opacity: .85; }
-  .intro .rule { width: 260px; height: 3px; background: var(--accent); }
+  .intro .flourish { display: block; width: 260px; height: 44px; }
 
   /* ---------- fan of face-down cards ---------- */
   .fan { position: absolute; left: 0; right: 0; bottom: 46px; height: 520px; }
@@ -74,16 +130,20 @@
     width: 470px; height: calc(470px * 1024 / 670); margin-top: calc(470px * 1024 / 670 / -2);
   }
   .flip { cursor: pointer; }
+  /* Two moves, two elements. The card rises first, then turns over; doing both
+     on one transform made it jump, because scale and rotation shared a property. */
   .flip-inner {
     position: absolute; inset: 0; opacity: 0;
-    transform: scale(.94) translateY(22px);
-    transform-style: preserve-3d;
-    transition: transform var(--bf-med) var(--bf-ease), opacity var(--bf-med) var(--bf-ease);
+    transform: translateY(26px) scale(.96);
+    transition: transform 420ms var(--bf-ease), opacity 320ms var(--bf-ease);
   }
   .flip.is-open .flip-inner { opacity: 1; transform: none; }
+  .flip-card {
+    position: absolute; inset: 0; transform-style: preserve-3d;
+    transition: transform 760ms cubic-bezier(.2,.8,.2,1);
+  }
   /* drawn: the reading side faces the visitor, the front is one tap away */
-  .flip.is-open.is-flipped .flip-inner { transform: rotateY(180deg); }
-  .flip.is-open.is-flipped .flip-inner { transition-delay: 260ms; }
+  .flip.is-flipped .flip-card { transform: rotateY(180deg); }
   .face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
   .back-face { transform: rotateY(180deg); }
   .turn-hint {
@@ -165,8 +225,126 @@
 </head>
 <body>
 <div id="stage">
+  <div class="deco" aria-hidden="true">
+    <!-- 1 · de tekening zelf: watermerk, waterverfvlekken, penstreken -->
+    <div class="v1">
+      <svg class="deco-wash" viewBox="0 0 1920 1080" preserveAspectRatio="none">
+        <defs>
+          <radialGradient id="washWarm" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#d4472a" stop-opacity=".17"/>
+            <stop offset="60%" stop-color="#d4472a" stop-opacity=".06"/>
+            <stop offset="100%" stop-color="#d4472a" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="washCool" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#6f8f3f" stop-opacity=".15"/>
+            <stop offset="60%" stop-color="#6f8f3f" stop-opacity=".05"/>
+            <stop offset="100%" stop-color="#6f8f3f" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="washGold" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#b06a2a" stop-opacity=".14"/>
+            <stop offset="100%" stop-color="#b06a2a" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <ellipse cx="1760" cy="90" rx="420" ry="330" fill="url(#washWarm)"/>
+        <ellipse cx="120" cy="1010" rx="470" ry="360" fill="url(#washCool)"/>
+        <ellipse cx="980" cy="1040" rx="520" ry="240" fill="url(#washGold)"/>
+      </svg>
+      <svg class="deco-hatch" viewBox="0 0 1920 1080">
+        <g stroke="#1b1a17" stroke-width="2" stroke-linecap="round" fill="none">
+          <path d="M70 120c26-18 52-16 74 4"/>
+          <path d="M62 152c30-14 58-10 82 10"/>
+          <path d="M78 184c22-12 44-9 62 6"/>
+          <path d="M1850 940c-28-16-56-13-78 8"/>
+          <path d="M1858 972c-26-12-52-8-72 12"/>
+          <path d="M1844 1004c-20-10-40-7-56 8"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- 2 · galerij: het scherm als schilderij in een gouden lijst -->
+    <div class="v2">
+      <div class="gallery-vignette"></div>
+      <svg class="deco-rail" viewBox="0 0 1920 1080" preserveAspectRatio="none">
+        <g stroke="#b06a2a" fill="none" opacity=".5">
+          <path d="M0 118 H1920" stroke-width="1.2"/>
+          <path d="M0 962 H1920" stroke-width="1.2"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- 3 · prentenkabinet: fijne etsarcering over het hele vlak -->
+    <div class="v3">
+      <svg class="deco-engrave" viewBox="0 0 1920 1080" preserveAspectRatio="none">
+        <defs>
+          <pattern id="hatchFine" width="9" height="9" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+            <line x1="0" y1="0" x2="0" y2="9" stroke="#1b1a17" stroke-width="1"/>
+          </pattern>
+        </defs>
+        <rect width="1920" height="1080" fill="url(#hatchFine)" opacity=".085"/>
+      </svg>
+    </div>
+
+    <!-- 4 · hemel: de sterrenlucht van een klassiek tarotdeck -->
+    <div class="v4">
+      <svg class="deco-sky" viewBox="0 0 1920 1080">
+        <g fill="#b06a2a">
+          <circle cx="180" cy="120" r="2.4" opacity=".45"/><circle cx="300" cy="70" r="1.8" opacity=".35"/>
+          <circle cx="420" cy="160" r="2.1" opacity=".4"/><circle cx="120" cy="300" r="1.6" opacity=".3"/>
+          <circle cx="250" cy="250" r="2.8" opacity=".5"/><circle cx="380" cy="320" r="1.7" opacity=".32"/>
+          <circle cx="520" cy="90" r="2.2" opacity=".42"/><circle cx="640" cy="180" r="1.5" opacity=".28"/>
+          <circle cx="760" cy="60" r="2.6" opacity=".48"/><circle cx="880" cy="140" r="1.8" opacity=".34"/>
+          <circle cx="1000" cy="80" r="2.1" opacity=".4"/><circle cx="1120" cy="190" r="1.6" opacity=".3"/>
+          <circle cx="1240" cy="70" r="2.5" opacity=".46"/><circle cx="1380" cy="150" r="1.9" opacity=".36"/>
+          <circle cx="1500" cy="90" r="2.2" opacity=".42"/><circle cx="1640" cy="200" r="1.7" opacity=".32"/>
+          <circle cx="1760" cy="110" r="2.7" opacity=".5"/><circle cx="1860" cy="240" r="1.6" opacity=".3"/>
+          <circle cx="90" cy="460" r="2" opacity=".38"/><circle cx="1830" cy="420" r="2.3" opacity=".44"/>
+          <circle cx="60" cy="640" r="1.7" opacity=".32"/><circle cx="1860" cy="640" r="2" opacity=".38"/>
+          <circle cx="150" cy="820" r="2.4" opacity=".45"/><circle cx="1780" cy="830" r="1.8" opacity=".34"/>
+          <circle cx="300" cy="960" r="2" opacity=".38"/><circle cx="1620" cy="960" r="2.2" opacity=".42"/>
+          <circle cx="470" cy="1010" r="1.6" opacity=".3"/><circle cx="1450" cy="1010" r="1.7" opacity=".32"/>
+        </g>
+        <g fill="none" stroke="#b06a2a" stroke-width="1.3" opacity=".32">
+          <path d="M-40 250 Q 960 -70 1960 250"/>
+          <path d="M-40 330 Q 960 10 1960 330"/>
+        </g>
+        <path d="M1620 300a78 78 0 1 0 66 112 62 62 0 1 1-66-112" fill="#b06a2a" opacity=".26"/>
+      </svg>
+    </div>
+
+    <!-- 5 · certificaat: historisch document met ornamenten in de hoeken -->
+    <div class="v5">
+      <svg class="deco-corners" viewBox="0 0 1920 1080">
+        <g fill="none" stroke="#b06a2a" stroke-width="2.2" opacity=".5" stroke-linecap="round">
+          <path d="M70 210C70 128 128 70 210 70"/>
+          <path d="M70 268C70 158 158 70 268 70"/>
+          <path d="M104 104c26-32 66-40 96-22-30-4-62 6-82 30"/>
+          <path d="M104 104c-8 26-6 54 10 76-14-24-16-50-10-76"/>
+        </g>
+        <g fill="none" stroke="#b06a2a" stroke-width="2.2" opacity=".5" stroke-linecap="round" transform="translate(1920,0) scale(-1,1)">
+          <path d="M70 210C70 128 128 70 210 70"/>
+          <path d="M70 268C70 158 158 70 268 70"/>
+          <path d="M104 104c26-32 66-40 96-22-30-4-62 6-82 30"/>
+          <path d="M104 104c-8 26-6 54 10 76-14-24-16-50-10-76"/>
+        </g>
+        <g fill="none" stroke="#b06a2a" stroke-width="2.2" opacity=".5" stroke-linecap="round" transform="translate(0,1080) scale(1,-1)">
+          <path d="M70 210C70 128 128 70 210 70"/>
+          <path d="M70 268C70 158 158 70 268 70"/>
+          <path d="M104 104c26-32 66-40 96-22-30-4-62 6-82 30"/>
+          <path d="M104 104c-8 26-6 54 10 76-14-24-16-50-10-76"/>
+        </g>
+        <g fill="none" stroke="#b06a2a" stroke-width="2.2" opacity=".5" stroke-linecap="round" transform="translate(1920,1080) scale(-1,-1)">
+          <path d="M70 210C70 128 128 70 210 70"/>
+          <path d="M70 268C70 158 158 70 268 70"/>
+          <path d="M104 104c26-32 66-40 96-22-30-4-62 6-82 30"/>
+          <path d="M104 104c-8 26-6 54 10 76-14-24-16-50-10-76"/>
+        </g>
+      </svg>
+    </div>
+
+    <img class="deco-emblem" src="../assets/deco/emblem.png" alt="">
+  </div>
   <header class="topbar">
-    <div class="brand"><span class="brand-mark">BF</span><a class="backlink" href="../" data-i18n="common.back">Terug</a></div>
+    <div class="brand"><a class="backlink back-box" href="../"><svg width="34" height="20" viewBox="0 0 34 20" aria-hidden="true"><path d="M12 2 4 10l8 8M4 10h28" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="common.back">Terug</span></a></div>
     <div class="langswitch" role="group" aria-label="Taal / Language">
       <button data-lang-btn="nl">NL</button>
       <button data-lang-btn="en">EN</button>
@@ -175,7 +353,13 @@
 
   <section class="intro" id="intro">
     <h1 data-i18n="tarot.title">Kaart van de dag</h1>
-    <div class="rule"></div>
+    <svg class="flourish" viewBox="0 0 260 44" aria-hidden="true">
+      <line x1="0" y1="22" x2="86" y2="22" stroke="#1b1a17" stroke-width="1.5"/>
+      <line x1="174" y1="22" x2="260" y2="22" stroke="#1b1a17" stroke-width="1.5"/>
+      <path d="M108 22c0-11 12-11 12 0s-12 11-12 0" fill="none" stroke="#b06a2a" stroke-width="2.5"/>
+      <path d="M152 22c0-11-12-11-12 0s12 11 12 0" fill="none" stroke="#b06a2a" stroke-width="2.5"/>
+      <circle cx="130" cy="22" r="3.5" fill="#b06a2a"/>
+    </svg>
     <p data-i18n="tarot.lead">Kies een kaart.</p>
   </section>
   <div class="fan" id="fan"></div>
@@ -183,8 +367,10 @@
   <section class="reveal" id="reveal" aria-live="polite">
     <div class="flip" id="flip">
       <div class="flip-inner">
-        <div class="face art-face"><img id="art" alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></div>
-        <div class="face back-face"><img id="art-back" alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></div>
+        <div class="flip-card">
+          <div class="face art-face"><img id="art" alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></div>
+          <div class="face back-face"><img id="art-back" alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></div>
+        </div>
       </div>
       <span class="turn-hint" id="turn-hint" data-i18n="tarot.turn">Tik om de kaart te draaien</span>
     </div>
@@ -232,7 +418,7 @@
   const stage = document.getElementById("stage");
   const reveal = document.getElementById("reveal");
   const flip = document.getElementById("flip");
-  let cards = [], current = null, upright = true;
+  let cards = [], current = null, upright = true, turnTimer = null;
 
   const cssVar = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 
@@ -279,11 +465,12 @@
     document.getElementById("fan").style.display = "none";
     document.getElementById("intro").style.display = "none";
     reveal.classList.add("is-open");
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      flip.classList.add("is-open");
+    requestAnimationFrame(() => requestAnimationFrame(() => flip.classList.add("is-open")));
+    clearTimeout(turnTimer);
+    turnTimer = setTimeout(() => {          /* lands, then turns over */
       flip.classList.add("is-flipped");
-      setTurnLabel();          /* the card lands on its text side */
-    }));
+      setTurnLabel();
+    }, 430);
     BF.kiosk.wake();
   }
 
@@ -302,6 +489,7 @@
   }
 
   function reset() {
+    clearTimeout(turnTimer);
     reveal.classList.remove("is-open");
     flip.classList.remove("is-open", "is-flipped");
     document.getElementById("fan").style.display = "";
@@ -326,6 +514,11 @@
   }
   flip.addEventListener("click", toggleCard);
   turnBtn.addEventListener("click", (e) => { e.stopPropagation(); toggleCard(); });
+
+  /* Background options, side by side: ?bg=1 drawing, 2 gallery, 3 print room,
+     4 sky, 5 certificate. Default is 1. */
+  const BG = new URLSearchParams(location.search).get("bg") || "3";
+  stage.dataset.bg = ["1","2","3","4","5"].includes(BG) ? BG : "1";
 
   Promise.all([
     BF.i18n.init({ src: "../content/ui.json" }),
