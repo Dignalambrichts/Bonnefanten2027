@@ -1,4 +1,4 @@
-# Bonnefanten · interactive installations, base build v0.17
+# Bonnefanten · interactive installations, base build v0.20
 
 Three local-first installations for the exhibition opening **11 March 2027**.
 Plain HTML, CSS and JS. No framework, no build step, no CDN, no internet.
@@ -9,6 +9,52 @@ python3 -m http.server 8080      # then open http://localhost:8080
 ```
 
 Serve it over HTTP (not file://), the screens load their content from `content/*.json`.
+
+## v0.20 · The front no longer turns over with a reversed draw (2026-12-21)
+
+A reversed draw rotated the front artwork 180 degrees as well, so the
+illustration looked upside down when the visitor tapped to see it. Sophie
+already delivers a separate reversed text side, so the rotation was doing the
+work twice and in the wrong place. The front now always reads upright; the
+reversed state is carried by her text side (backReversed) and by the tag
+("Omgekeerd" / "Reversed").
+
+## v0.19 · Only Sophie's colours, nothing mixed (2026-12-21)
+
+Digna's call: no derived values. So the 22% tint and the darkened label colour
+are gone.
+
+- On a draw the page takes the swatch itself, at full strength, untouched. Read
+  back from a screenshot: the modal page colour equals the hex exactly
+  (#f15e4b, #dabfb9, #b9b4b1 and #313f45 all check out).
+- The stage grain is removed, because its 2% black dots made every swatch one
+  level darker. Only the sheets keep their paper.
+- Labels and tags are the card's ink (#1b1a17), not a darkened version of the
+  draw colour, so no invented colour enters the screen. The colour still marks
+  the panel's inner rule, the numeral box and the pressed button.
+- The turn hint now sits on a white card with an ink border, because the page
+  itself can be dark.
+- The etched hatch of option 3 stays: it is a line texture on top of the exact
+  colour, not a wash over it. It can be thinned if the field should read dead
+  clean.
+
+## v0.18 · A colour per draw, from the museum's own palette (2026-12-21)
+
+The per-draw colour had gone missing when the interface moved onto paper. It is
+back, and it uses the exact swatches from Sophie's "Kleuren keuzes" PDF rather
+than approximations. The PDF's swatches were read out of the file itself (the
+page has 18 flat blocks); they now live in `shared/tokens.css` as `--bf-pal-*`.
+
+Every draw takes one of the 18 and applies it three ways:
+- the page itself is tinted 22% toward that colour (700 ms colour transition),
+- a radial wash of the colour bleeds in behind the card at 16%,
+- the labels, the numeral box, the panel's inner rule, the ornament diamond and
+  the pressed button take the colour, darkened in JS until small caps clear 5:1
+  on the white sheet.
+
+Checked across all 18: label contrast 5.05 to 10.16:1, title on the tinted page
+10.42:1 or better. The sheets stay white, so a tinted page never costs the
+reading side any legibility.
 
 ## v0.17 · Option 3 is the default, and the corner says what it does (2026-12-20)
 

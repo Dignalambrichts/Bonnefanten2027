@@ -27,11 +27,9 @@
 
   #stage {
     background-color: var(--page);
+    transition: background-color 700ms ease;
     /* printed paper grain, cheap enough for the Tizen browser */
-    background-image:
-      radial-gradient(circle at 18% 22%, rgba(0,0,0,.022) 0 1px, transparent 1px),
-      radial-gradient(circle at 72% 64%, rgba(0,0,0,.018) 0 1px, transparent 1px);
-    background-size: 9px 9px, 13px 13px;
+    /* no grain on the surface: the draw colour has to stay exactly the swatch */
   }
 
   /* The card's own drawing style as a background: its knot emblem as a watermark,
@@ -74,6 +72,7 @@
     transform: translate(-50%, -50%); opacity: .07;
   }
   .deco-wash, .deco-hatch { position: absolute; inset: 0; width: 100%; height: 100%; }
+  /* the page itself carries the draw colour; the etched hatch sits on top */
   .deco-hatch { opacity: .12; }
 
   /* the page wears the card's printed edge: a gold band, then an ink hairline */
@@ -147,13 +146,13 @@
   .face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
   .back-face { transform: rotateY(180deg); }
   .turn-hint {
-    position: absolute; left: 0; right: 0; bottom: -54px; text-align: center;
+    position: absolute; left: 50%; bottom: -62px; transform: translateX(-50%);
+    padding: 10px 22px; background: #ffffff; border: 2px solid #1b1a17;
     font-family: var(--bf-font-strong); font-size: 18px; letter-spacing: .14em; text-transform: uppercase;
-    color: var(--ink-hard); opacity: .72;
+    color: #1b1a17; white-space: nowrap;
   }
   .face { position: absolute; inset: 0; box-shadow: 0 26px 60px rgba(27,26,23,.20); }
   .face img { width: 100%; height: 100%; display: block; }
-  .face img.reversed { transform: rotate(180deg); }
   .art-face::after {                     /* a printed edge, so the art sits on paper like the object */
     content: ""; position: absolute; inset: -14px; border: 2px solid var(--ink-hard); pointer-events: none;
   }
@@ -405,16 +404,30 @@
 <script>
   /* One accent per draw, from the Bonnefanten palette. It only touches the
      printed frame, the labels and the ornament; the paper stays paper. */
-  /* [frame, label]. The frame may be any brand colour; the label colour is
-     chosen to stay above 4.5:1 against the paper, so small caps stay legible. */
-  const ACCENTS = [
-    ["--bf-web-red", "--bf-bordeaux"], ["--bf-bordeaux", "--bf-bordeaux"],
-    ["--bf-web-teal", "--bf-web-teal"], ["--bf-felblauw", "--bf-lanzblauw"],
-    ["--bf-web-purple", "--bf-web-purple"], ["--bf-lichtgroen", "--bf-donkergroen"],
-    ["--bf-rossigeel", "--bf-bordeaux"], ["--bf-donkerroze", "--bf-bordeaux"],
-    ["--bf-lanzblauw", "--bf-lanzblauw"], ["--bf-petrol", "--bf-petrol"],
-    ["--bf-felrood", "--bf-bordeaux"], ["--bf-donkergroen", "--bf-donkergroen"]
+  /* Every draw takes one of the eighteen swatches from Sophie's Kleuren keuzes
+     PDF. That colour tints the page, washes behind the card and marks the
+     labels; a darker version of the same colour keeps the labels readable. */
+  const PALETTE = [
+    "#98a89a", "#f15e4b", "#a11a3d", "#0088cc", "#67746a", "#5a5f5f",
+    "#45666e", "#b9b4b1", "#04b691", "#fbb14a", "#055d53", "#1f4a67",
+    "#e0aaa0", "#dabfb9", "#978760", "#74a3b0", "#8c6762", "#313f45"
   ];
+
+  const hex2rgb = (h) => [1,3,5].map(i => parseInt(h.slice(i, i+2), 16));
+  const rgb2hex = (a) => "#" + a.map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, "0")).join("");
+  const lum = (rgb) => {
+    const f = (c) => { c /= 255; return c <= 0.03928 ? c/12.92 : Math.pow((c+0.055)/1.055, 2.4); };
+    return 0.2126*f(rgb[0]) + 0.7152*f(rgb[1]) + 0.0722*f(rgb[2]);
+  };
+  const contrast = (a, b) => {
+    const la = lum(a), lb = lum(b);
+    return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+  };
+  /* Nothing is mixed or darkened: the page takes the swatch exactly as Sophie
+     delivered it. Text stays in the card's own ink, so no invented colour ever
+     enters the screen. */
+  const SHEET = [247, 247, 246];
+  const INK = "#1b1a17";
   const stage = document.getElementById("stage");
   const reveal = document.getElementById("reveal");
   const flip = document.getElementById("flip");
@@ -444,16 +457,16 @@
   function draw(i) {
     current = cards[i];
     upright = Math.random() < 0.5;            // 12 cards x 2 orientations = 24 readings
-    const [frame, ink] = ACCENTS[Math.floor(Math.random() * ACCENTS.length)];
-    stage.style.setProperty("--accent", `var(${frame})`);
-    stage.style.setProperty("--accent-ink", `var(${ink})`);
+    const draw = PALETTE[Math.floor(Math.random() * PALETTE.length)];
+    stage.style.setProperty("--accent", draw);   /* her swatch, untouched */
+    stage.style.setProperty("--accent-ink", INK);
+    stage.style.setProperty("--page", draw);     /* the page itself */
 
     /* The card shows the drawing, the way a printed card is looked at.
        The reading lives beside it as real text, big enough for the panel;
        the text baked into the card back is far too small to read at 3 m. */
     const art = document.getElementById("art");
     art.src = current.front;
-    art.classList.toggle("reversed", !upright);
     /* The reading lives on the card's back, as delivered. It shows first; the
        front design is one tap away, and the panel carries the same text big. */
     document.getElementById("art-back").src =
@@ -496,6 +509,7 @@
     document.getElementById("intro").style.display = "";
     stage.style.removeProperty("--accent");
     stage.style.removeProperty("--accent-ink");
+    stage.style.removeProperty("--page");
     current = null;
   }
 

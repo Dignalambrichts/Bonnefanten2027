@@ -77,6 +77,27 @@
   --bf-touch: 84px;       /* minimum touch target, about 41 mm */
 
   /* Signature shape: the website cuts the corners at 45 degrees instead of rounding them */
+
+  /* Exact swatches from Sophie's "Kleuren keuzes" PDF (2026-12-18).
+     Read from the file itself, not approximated. */
+  --bf-pal-lichtgroen:  #98a89a;
+  --bf-pal-felrood:     #f15e4b;
+  --bf-pal-bordeaux:    #a11a3d;
+  --bf-pal-felblauw:    #0088cc;
+  --bf-pal-grijsgroen:  #67746a;
+  --bf-pal-grijs:       #5a5f5f;
+  --bf-pal-petrol:      #45666e;
+  --bf-pal-warmgrijs:   #b9b4b1;
+  --bf-pal-turkoois:    #04b691;
+  --bf-pal-rossigeel:   #fbb14a;
+  --bf-pal-donkergroen: #055d53;
+  --bf-pal-lanzblauw:   #1f4a67;
+  --bf-pal-zalm:        #e0aaa0;
+  --bf-pal-poederroze:  #dabfb9;
+  --bf-pal-olijf:       #978760;
+  --bf-pal-lichtblauw:  #74a3b0;
+  --bf-pal-mauve:       #8c6762;
+  --bf-pal-donkerblauw: #313f45;
   --bf-cut: 20px;
   --bf-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
 
